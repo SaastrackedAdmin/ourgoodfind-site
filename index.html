@@ -84,6 +84,56 @@ h1 em svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em}
 .string.s1{animation-delay:.35s}.string.s2{animation-delay:.95s}.string.s3{animation-delay:1.55s}
 @keyframes draw{to{stroke-dashoffset:0}}
 
+
+/* hero photo */
+.hero .wrap{grid-template-areas:"copy photo" "form photo";grid-template-rows:auto 1fr;row-gap:0}
+.hero-copy{grid-area:copy}
+.hero .invite{grid-area:form;align-self:start}
+.hero-photo{grid-area:photo;position:relative;margin:0 0 64px;align-self:start}
+.hero-photo .ph{position:relative;aspect-ratio:1080/1180;border:2px solid var(--green);border-radius:260px 260px 12px 12px;overflow:hidden;box-shadow:10px 10px 0 var(--yellow);background:var(--paper)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:pinIn .6s cubic-bezier(.2,.9,.3,1.3) forwards}
+.pin.p1{animation-delay:.6s}.pin.p2{animation-delay:1.2s}.pin.p3{animation-delay:1.8s}
+.pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--green);box-shadow:0 0 0 6px rgba(248,217,79,.45)}
+.pin span{position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--cream);border:2px solid var(--green);border-radius:6px;padding:5px 10px 6px;font:600 13px/1.2 var(--sans);box-shadow:3px 3px 0 var(--green)}
+.pin span small{display:block;font-weight:500;font-size:11.5px;color:var(--green-soft)}
+.pin.left span{left:auto;right:24px}
+@keyframes pinIn{from{opacity:0;transform:translate(-50%,-30%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.scanbar{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;background:var(--green);color:var(--cream);border-radius:8px;padding:10px 14px;font:600 13px/1.2 var(--sans)}
+.scanbar b{color:var(--yellow);font-weight:700}
+.scanbar .rec{display:inline-flex;align-items:center;gap:8px}
+.scanbar .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* app screens in steps */
+.screen{aspect-ratio:4/5;border:2px solid var(--green);border-radius:22px;background:#fffaf1;overflow:hidden;position:relative;margin-bottom:28px;box-shadow:6px 6px 0 var(--paper)}
+.screen .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font:600 12px/1 var(--sans);border-bottom:1.5px solid var(--rule)}
+.screen .bar b{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:900;font-size:15px;letter-spacing:-.02em}
+.cam{position:absolute;inset:41px 0 0;overflow:hidden}
+.cam img{width:100%;height:100%;object-fit:cover}
+.box{position:absolute;left:30%;top:16%;width:42%;height:47%;border:2.5px solid var(--yellow);border-radius:8px;box-shadow:0 0 0 999px rgba(24,56,40,.28)}
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;background:var(--cream);border:2px solid var(--green);border-radius:12px;padding:12px 14px}
+.sheet h6{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:850;font-size:19px;letter-spacing:-.015em;line-height:1.1}
+.sheet p{font-size:12.5px!important;color:var(--green-soft)!important;margin-top:3px;max-width:none!important}
+.pill{display:inline-block;font:700 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--green);border-radius:99px;padding:6px 10px;white-space:nowrap}
+.pill.k{background:var(--coral)}.pill.s{background:var(--yellow)}.pill.d{background:var(--cream)}.pill.g{background:var(--green);color:var(--yellow)}
+.sheet .pill{margin-top:9px}
+.rows{padding:12px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--cream);border:1.5px solid var(--green);border-radius:10px;padding:8px 10px 8px 8px}
+.row img{width:52px;height:52px;border-radius:6px;object-fit:cover}
+.row b{display:block;font-size:13.5px;line-height:1.25}
+.row small{display:block;font-size:12px;color:var(--green-soft)}
+.screen .total{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;border-top:1.5px dashed var(--rule);padding-top:12px;font-size:12.5px;color:var(--green-soft)}
+.screen .total b{font-family:var(--serif);font-weight:900;font-size:20px;color:var(--green)}
+.listing img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1.5px solid var(--green)}
+.listing .in{padding:14px 16px}
+.listing h6{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:850;font-size:20px;letter-spacing:-.015em;line-height:1.1}
+.listing .comp{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:12.5px;color:var(--green-soft)}
+.listing .comp b{font-family:var(--serif);font-weight:900;font-size:21px;color:var(--green)}
+.listing .acts{display:flex;gap:8px;margin-top:12px}
+.listing .acts span{flex:1;text-align:center;font:700 12px/1 var(--sans);padding:11px 0;border-radius:7px;border:1.5px solid var(--green)}
+.listing .acts span:first-child{background:var(--green);color:var(--cream)}
+
 /* ---------- ticker ---------- */
 .ticker{background:var(--yellow);border-top:1.5px solid var(--green);border-bottom:1.5px solid var(--green);overflow:hidden;position:relative}
 .ticker::before,.ticker::after{content:"";position:absolute;left:0;right:0;height:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M2 14a12 12 0 0 1 24 0' fill='none' stroke='%23214A36' stroke-width='1.6'/%3E%3Cpath d='M8 14a6 6 0 0 1 12 0' fill='none' stroke='%23214A36' stroke-width='1.6'/%3E%3C/svg%3E");opacity:.9}
@@ -203,7 +253,7 @@ h2 i{font-weight:650;font-variation-settings:"SOFT" 100,"WONK" 1}
 .corner.bl{bottom:-6px;left:-6px;transform:scaleY(-1)}.corner.br{bottom:-6px;right:-6px;transform:scale(-1,-1)}
 .frame h2{font-size:clamp(40px,5.6vw,72px);font-variation-settings:"SOFT" 100,"WONK" 1}
 .frame .why{max-width:560px;margin:22px auto 0;font-size:18px;color:var(--green-ink)}
-.frame .invite{margin:40px auto 0;text-align:left;box-shadow:6px 6px 0 var(--yellow)}
+.frame .invite{margin:36px auto 0;padding:18px 18px 8px;text-align:left;box-shadow:6px 6px 0 var(--yellow)}
 
 /* footer */
 footer{background:var(--green);color:var(--cream);padding:0 0 40px}
@@ -217,20 +267,22 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 
 /* responsive */
 @media (max-width:1040px){
-  .hero .wrap{grid-template-columns:1fr}
-  .scene{max-width:560px;margin:0 auto}
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "form";grid-template-rows:auto}
+  .hero-photo{max-width:520px;width:100%;margin:36px auto 0}
+  .steps{grid-template-columns:1fr 1fr}
   .idea-grid,.keep-grid{grid-template-columns:1fr;gap:48px}
   .cards,.tiles{grid-template-columns:repeat(2,1fr)}
-  .icons{grid-template-columns:repeat(3,1fr)}
-  .icon:nth-child(3){border-right:0}
-  .icon:nth-child(-n+3){border-bottom:1.5px solid var(--rule)}
 }
 @media (max-width:720px){
   .wrap{padding:0 20px}
   .navlinks a:not(.btn){display:none}
   .lockup svg{width:44px}.lockup span{font-size:23px}
   .navlinks .btn{white-space:nowrap;padding:10px 14px}
-  .hero .invite{margin-bottom:28px}
+  .hero .invite{margin:32px 0 56px}
+  .hero-photo{margin-top:28px}
+  .pin span{font-size:12px}
+  .screen{max-width:360px}
+  .screen.rowsy{aspect-ratio:auto}.screen.rowsy .total{position:static;margin:4px 12px 12px}
   .hero{padding-top:40px}
   section{padding:80px 0}
   .steps{grid-template-columns:1fr}
@@ -244,7 +296,7 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .tag{opacity:1}.string{stroke-dashoffset:0}
+  .pin{opacity:1}
 }
 </style>
 </head>
@@ -354,7 +406,6 @@ footer nav a:hover{opacity:1;text-decoration:underline}
     <nav class="navlinks" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#finds">Finds</a>
-      <a href="#keeping">Worth Keeping</a>
       <a class="btn small" href="#invite">Request an invite</a>
     </nav>
   </div>
@@ -363,78 +414,51 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 <main>
 <section class="hero" style="padding-bottom:0">
   <div class="wrap">
-    <div>
-      <div class="kicker label">The modern treasure hunt</div>
+    <div class="hero-copy">
       <h1>You never know what you're <em>sitting on.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C70 8 160 6 296 14" stroke="#F38A65" stroke-width="7" stroke-linecap="round" fill="none"/></svg></em></h1>
       <p class="lede">Video a room. <b>good find</b> spots what's in it and reveals what it could be worth. Mom's attic, Dad's garage, Grandma's china cabinet: it's all a treasure hunt now.</p>
-
-      <form class="invite" id="invite" data-source="hero" novalidate>
-        <span class="stamp label">Invite only</span>
-        <h3>Invite only, to keep AI token usage down.</h3>
-        <p>Every scan runs on real AI, so we're letting people in a few at a time. Leave your email and we'll send an invite when your spot opens.</p>
-        <div class="field">
-          <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
-          <button class="btn" type="submit">Request an invite</button>
-        </div>
-        <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
-        <div class="msg" role="status" aria-live="polite"></div>
-      </form>
     </div>
 
-    <!-- still life: a console in front of a mid-century arch, with price tags appearing -->
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 520 520">
-        <defs>
-          <pattern id="arches" width="34" height="17" patternUnits="userSpaceOnUse">
-            <path d="M2 17a15 15 0 0 1 30 0M9 17a8 8 0 0 1 16 0" fill="none" stroke="#214A36" stroke-width="1.4" opacity=".28"/>
-          </pattern>
-          <clipPath id="archClip"><path d="M70 520V220a190 190 0 0 1 380 0v300z"/></clipPath>
-        </defs>
-        <path d="M70 520V220a190 190 0 0 1 380 0v300z" fill="#F8D94F"/>
-        <g clip-path="url(#archClip)"><rect x="60" y="20" width="400" height="520" fill="url(#arches)"/></g>
-        <path d="M70 520V220a190 190 0 0 1 380 0v300" fill="none" stroke="#214A36" stroke-width="3"/>
+    <figure class="hero-photo">
+      <div class="ph">
+        <img src="assets/finds/room.jpg" alt="A real living room with a rattan mushroom lamp, a framed portrait and a burl wood desk" width="1080" height="1180" fetchpriority="high">
+        <div class="pin p1" style="left:40%;top:42%"><i></i><span>Rattan mushroom lamp<small>Signed on the base</small></span></div>
+        <div class="pin p2 left" style="left:88%;top:27%"><i></i><span>Framed oil portrait<small>Worth a closer look</small></span></div>
+        <div class="pin p3 left" style="left:76%;top:57%"><i></i><span>Burl wood desk<small>Maker’s stamp inside</small></span></div>
+        <div class="scanbar"><span class="rec">Scanning the living room</span><span><b>3 finds</b> so far</span></div>
+      </div>
+    </figure>
 
-        <!-- nail + painting -->
-        <path d="M260 36l-42 40M260 36l42 40" stroke="#214A36" stroke-width="2" fill="none"/>
-        <circle cx="260" cy="36" r="4" fill="#214A36"/>
-        <use href="#frame" x="170" y="66" width="180" height="146"/>
+    <form class="invite" id="invite" data-source="hero" novalidate>
+      <span class="stamp label">Invite only</span>
+      <h3>Invite only, to keep AI token usage down.</h3>
+      <p>Every scan runs on real AI, so we're letting people in a few at a time. Leave your email and we'll send an invite when your spot opens.</p>
+      <div class="field">
+        <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+        <button class="btn" type="submit">Request an invite</button>
+      </div>
+      <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+      <div class="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
 
-        <!-- console -->
-        <rect x="40" y="430" width="440" height="20" rx="3" fill="#214A36"/>
-        <path d="M78 450l-10 70M442 450l10 70M120 450l-4 40M400 450l4 40" stroke="#214A36" stroke-width="7" stroke-linecap="round"/>
-        <path d="M60 470h400" stroke="#214A36" stroke-width="4"/>
-
-        <!-- lamp, books, vase -->
-        <use href="#lamp" x="78" y="256" width="150" height="175"/>
-        <use href="#books" x="262" y="342" width="140" height="90"/>
-        <use href="#vase" x="270" y="196" width="120" height="152"/>
-
-        <!-- tags -->
-        <path class="string s1" d="M104 334q-24 20-36 44" stroke="#214A36" stroke-width="1.8" fill="none"/>
-        <g transform="translate(28 372)"><g class="tag t1">
-          <g transform="rotate(-8)">
-            <path d="M14 0h66a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H14L0 22z" fill="#FFF5E4" stroke="#214A36" stroke-width="2.2"/>
-            <circle cx="13" cy="22" r="3.4" fill="none" stroke="#214A36" stroke-width="2"/>
-            <text x="51" y="29" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="21" fill="#214A36" style="font-variation-settings:'SOFT' 100">$850</text>
-          </g>
-        </g></g>
-        <path class="string s2" d="M342 112q28 2 44 18" stroke="#214A36" stroke-width="1.8" fill="none"/>
-        <g transform="translate(382 124)"><g class="tag t2">
-          <g transform="rotate(10)">
-            <path d="M14 0h66a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H14L0 22z" fill="#FFF5E4" stroke="#214A36" stroke-width="2.2"/>
-            <circle cx="13" cy="22" r="3.4" fill="none" stroke="#214A36" stroke-width="2"/>
-            <text x="51" y="29" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="21" fill="#214A36" style="font-variation-settings:'SOFT' 100">$625</text>
-          </g>
-        </g></g>
-        <path class="string s3" d="M356 262q30 10 50 30" stroke="#214A36" stroke-width="1.8" fill="none"/>
-        <g transform="translate(400 286)"><g class="tag t3">
-          <g transform="rotate(-4)">
-            <path d="M14 0h66a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H14L0 22z" fill="#F38A65" stroke="#214A36" stroke-width="2.2"/>
-            <circle cx="13" cy="22" r="3.4" fill="none" stroke="#214A36" stroke-width="2"/>
-            <text x="51" y="29" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="21" fill="#214A36" style="font-variation-settings:'SOFT' 100">$340</text>
-          </g>
-        </g></g>
-      </svg>
+<section class="idea">
+  <div class="wrap">
+    <div class="idea-grid">
+      <div>
+        <h2 style="color:var(--cream);margin-bottom:34px;margin-top:0">Our parents kept <i>everything.</i> Nobody knows what any of it is worth.</h2>
+        <p class="first">A lifetime of lamps, paintings, chairs and china. Some of it is clutter. Some of it is a small fortune hiding behind the holiday decorations. Most families can't tell the difference, so the good stuff goes to the curb with the rest.</p>
+        <p><strong>good find turns a walk around the house into a treasure hunt.</strong> Video a room and we identify what's in it, estimate what each piece could sell for, and help you decide what to keep, sell, donate or pass down.</p>
+      </div>
+      <aside class="pullcard">
+        <blockquote>"Don't throw that out. It'll be worth something one day."</blockquote>
+        <ul>
+          <li>Maybe that day is today.</li>
+          <li>Maybe it's a signed lamp.</li>
+          <li>Maybe it's just a jar. Now you'll know.</li>
+        </ul>
+      </aside>
     </div>
   </div>
 </section>
@@ -456,71 +480,10 @@ footer nav a:hover{opacity:1;text-decoration:underline}
   </div>
 </div>
 
-<section class="idea">
-  <div class="wrap">
-    <div class="eyebrow label">Mom's attic. Your next great discovery.</div>
-    <div class="idea-grid">
-      <div>
-        <h2 style="color:var(--cream);margin-bottom:34px">Our parents kept <i>everything.</i> Nobody knows what any of it is worth.</h2>
-        <p class="first">A lifetime of lamps, paintings, chairs and china. Some of it is clutter. Some of it is a small fortune hiding behind the holiday decorations. Most families can't tell the difference, so the good stuff goes to the curb with the rest.</p>
-        <p><strong>good find turns a walk around the house into a treasure hunt.</strong> Video a room and we identify what's in it, estimate what each piece could sell for, and help you decide what to keep, sell, donate or pass down.</p>
-      </div>
-      <aside class="pullcard">
-        <div class="label" style="margin-bottom:14px">Overheard at every family dinner</div>
-        <blockquote>"Don't throw that out. It'll be worth something one day."</blockquote>
-        <ul>
-          <li>Maybe that day is today.</li>
-          <li>Maybe it's a $1,200 ginger jar.</li>
-          <li>Maybe it's just a jar. Now you'll know.</li>
-        </ul>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="how-head">
-      <div>
-        <div class="eyebrow label">How it works</div>
-        <h2>Discover. Decide. <i>Unlock.</i></h2>
-      </div>
-      <p>No spreadsheets and no listing marathons. Point your phone, walk the room, and let the finds come to you.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="num">Step one</div>
-        <h3>Discover<span class="dot">.</span></h3>
-        <p>Video a room. good find picks out the objects worth a closer look and gives each one an <span class="hl">estimated resale value</span>.</p>
-      </div>
-      <div class="step">
-        <div class="num">Step two</div>
-        <h3>Decide<span class="dot">.</span></h3>
-        <p>Every find becomes a card in your family collection. Keep it, sell it, donate it, or mark it to pass down.</p>
-      </div>
-      <div class="step">
-        <div class="num">Step three</div>
-        <h3>Unlock<span class="dot">.</span></h3>
-        <p>Turn forgotten things into new opportunities. Sell the chair, fund the getaway, and keep the stories.</p>
-      </div>
-    </div>
-
-    <div class="icons" role="list">
-      <div class="icon" role="listitem"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.2"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><div class="label">Video<br>your home</div></div>
-      <div class="icon" role="listitem"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg><div class="label">Identify<br>items</div></div>
-      <div class="icon" role="listitem"><svg viewBox="0 0 24 24"><path d="M3 11.6V4.2c0-.7.5-1.2 1.2-1.2h7.4L21 12.4 12.4 21z"/><circle cx="7.6" cy="7.6" r="1.6"/></svg><div class="label">Get a<br>value</div></div>
-      <div class="icon" role="listitem"><svg viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.2 3.5 9.3C3.5 6.4 5.6 4.3 8.2 4.3c1.7 0 3 .9 3.8 2.3.8-1.4 2.1-2.3 3.8-2.3 2.6 0 4.7 2.1 4.7 5 0 5.9-8.5 11-8.5 11z"/></svg><div class="label">Worth<br>keeping</div></div>
-      <div class="icon" role="listitem"><svg viewBox="0 0 24 24"><path d="m13.8 3.2 7 7-3.1 3.1-7-7z"/><path d="m12.2 11.8-8 8"/><path d="M13 20.5h8"/></svg><div class="label">Sell<br>it</div></div>
-      <div class="icon" role="listitem"><svg viewBox="0 0 24 24"><rect x="2.8" y="3.8" width="18.4" height="5" rx="1.2"/><path d="M4.6 8.8v10a1.4 1.4 0 0 0 1.4 1.4h12a1.4 1.4 0 0 0 1.4-1.4v-10"/><path d="M10 13h4"/></svg><div class="label">Build your<br>inventory</div></div>
-    </div>
-  </div>
-</section>
-
 <section class="finds" id="finds">
   <div class="wrap">
     <div class="finds-head">
       <div>
-        <div class="eyebrow label">Collectible discovery cards</div>
         <h2>Guess the <i>good find.</i></h2>
       </div>
       <p>Every object you scan becomes a card in your family's collection. Take a guess, then tap to reveal what it could be worth.</p>
@@ -555,82 +518,56 @@ footer nav a:hover{opacity:1;text-decoration:underline}
   </div>
 </section>
 
-<section class="stories">
+<section id="how">
   <div class="wrap">
-    <div class="stories-head">
-      <div class="eyebrow label">Every home has its treasures</div>
-      <h2>One real house. Unexpected objects. <i>Satisfying numbers.</i></h2>
+    <div class="how-head">
+      <h2>Discover. Decide. <i>Unlock.</i></h2>
+      <p>No spreadsheets and no listing marathons. Point your phone, walk the room, and let the finds come to you.</p>
     </div>
-    <div class="tiles">
-      <div class="tile">
-        <div class="ad g">
-          <h5>It was just the lamp by the couch.</h5>
-          <div class="pic"><img src="assets/finds/lamp.jpg" alt="Rattan and brass mushroom lamp in a living room" loading="lazy" width="900" height="900"></div>
-          <div class="price">$16,000?!</div><div class="sub">A comparable signed lamp at auction.</div>
-          <div class="foot"><b>good find<span class="dot">.</span></b><small>ourgoodfind.com</small></div>
+    <div class="steps">
+      <div class="step">
+        <div class="screen" aria-hidden="true">
+          <div class="bar"><b>good find<span class="dot">.</span></b><span>Hallway</span></div>
+          <div class="cam"><img src="assets/finds/portrait-braid.jpg" alt="" loading="lazy" width="900" height="900"><div class="box"></div>
+            <div class="sheet"><h6>Oil portrait, gilt frame</h6><p>Plaque reads “R.A. Grier.” Checking the artist and recent sales.</p><span class="pill s">Worth a closer look</span></div>
+          </div>
         </div>
-        <div class="cap"><div class="label">Hiding in plain sight</div><p>A designer’s name engraved on the brass base. You only see it if you look.</p></div>
+        <div class="num">Step one</div>
+        <h3>Discover<span class="dot">.</span></h3>
+        <p>Video a room. good find picks out the objects worth a closer look and gives each one an <span class="hl">estimated resale value</span>.</p>
       </div>
-      <div class="tile">
-        <div class="ad y">
-          <h5>Check the drawer.</h5>
-          <div class="pic"><img src="assets/finds/parzinger-stamp.jpg" alt="Parzinger Originals stamp inside a desk drawer" loading="lazy" width="900" height="900"></div>
-          <div class="price">$14,000.</div><div class="sub">Asking price for a similar Parzinger desk.</div>
-          <div class="foot"><b>good find<span style="color:var(--coral)">.</span></b><small>ourgoodfind.com</small></div>
+      <div class="step">
+        <div class="screen rowsy" aria-hidden="true">
+          <div class="bar"><b>Our family collection</b><span>12 finds</span></div>
+          <div class="rows">
+            <div class="row"><img src="assets/finds/portrait-hat.jpg" alt="" loading="lazy"><div><b>Lady in a flowered hat</b><small>Pass down to Sam</small></div><span class="pill k">Keep</span></div>
+            <div class="row"><img src="assets/finds/bust.jpg" alt="" loading="lazy"><div><b>Bronze bust</b><small>Dining room</small></div><span class="pill d">Pass down</span></div>
+            <div class="row"><img src="assets/finds/desk-sm.jpg" alt="" loading="lazy"><div><b>Burl wood desk</b><small>Study</small></div><span class="pill s">Sell</span></div>
+          </div>
+          <div class="total"><span>Keep · Pass down · Sell · Donate</span></div>
         </div>
-        <div class="cap"><div class="label">Read the fine print</div><p>Makers sign where nobody looks: drawers, undersides, the back of the frame.</p></div>
+        <div class="num">Step two</div>
+        <h3>Decide<span class="dot">.</span></h3>
+        <p>Every find becomes a card in your family collection. Keep it, pass it down, sell it or donate it, with the story of where it came from saved alongside.</p>
       </div>
-      <div class="tile">
-        <div class="ad c">
-          <h5>Looks like a dish. It’s a Swiss clock.</h5>
-          <div class="pic"><img src="assets/finds/turtle-clock.jpg" alt="Blue enamel turtle mystery clock on a glass coffee table" loading="lazy" width="900" height="900"></div>
-          <div class="price">$6,000.</div><div class="sub">A recent Gübelin turtle clock sale.</div>
-          <div class="foot"><b>good find<span class="dot">.</span></b><small>ourgoodfind.com</small></div>
+      <div class="step">
+        <div class="screen listing" aria-hidden="true">
+          <div class="bar"><b>Ready to sell</b><span>Study</span></div>
+          <img src="assets/finds/parzinger-stamp.jpg" alt="" loading="lazy" width="900" height="900">
+          <div class="in">
+            <h6>Parzinger Originals desk</h6>
+            <div class="comp"><span>Comparable sales</span><b>$3,900 – 14,000</b></div>
+            <div class="acts"><span>List it</span><span>Ask a dealer</span></div>
+          </div>
         </div>
-        <div class="cap"><div class="label">Not what it seems</div><p>The turtle floats to the hour. It sat on the coffee table, holding dice.</p></div>
-      </div>
-      <div class="tile">
-        <div class="ad o">
-          <h5>The plaque says Seignac.</h5>
-          <div class="pic"><img src="assets/finds/seignac.jpg" alt="Small portrait of a child in an ornate gilt frame" loading="lazy" width="900" height="900"></div>
-          <div class="price" style="font-size:38px">5 figures?</div><div class="sub">If it’s an original. Many aren’t.</div>
-          <div class="foot"><b>good find<span style="color:var(--cream)">.</span></b><small>ourgoodfind.com</small></div>
-        </div>
-        <div class="cap"><div class="label">Worth a closer look</div><p>Sometimes the answer is “ask an expert.” We’ll tell you when it is.</p></div>
+        <div class="num">Step three</div>
+        <h3>Unlock<span class="dot">.</span></h3>
+        <p>Turn forgotten things into new opportunities. Sell the desk, fund the getaway, and keep the stories.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="keeping" id="keeping">
-  <div class="wrap keep-grid">
-    <div class="keep-art" aria-hidden="true">
-      <svg viewBox="0 -34 440 434">
-        <rect x="20" y="40" width="400" height="330" rx="10" fill="#F4E7CF" stroke="#214A36" stroke-width="2"/>
-        <rect x="20" y="40" width="400" height="56" rx="10" fill="#214A36"/>
-        <rect x="20" y="80" width="400" height="16" fill="#214A36"/>
-        <text x="44" y="76" font-family="Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="#F8D94F">OUR FAMILY COLLECTION</text>
-        <g font-family="Inter, sans-serif" font-size="14" fill="#214A36">
-          <g transform="translate(44 118)"><rect width="352" height="62" rx="8" fill="#FFF5E4" stroke="#214A36" stroke-width="1.5"/><svg x="10" y="6" width="44" height="50" viewBox="0 0 120 140"><use href="#jar"/></svg><text x="66" y="27" font-weight="600">Ginger jar · Dining room</text><text x="66" y="46" fill="#3C6250">Pass down to Sam</text><rect x="262" y="19" width="78" height="24" rx="12" fill="#F38A65"/><text x="301" y="36" text-anchor="middle" font-size="12" font-weight="700">KEEP ♥</text></g>
-          <g transform="translate(44 192)"><rect width="352" height="62" rx="8" fill="#FFF5E4" stroke="#214A36" stroke-width="1.5"/><svg x="10" y="6" width="44" height="50" viewBox="0 0 120 140"><use href="#chair"/></svg><text x="66" y="27" font-weight="600">Lounge chair · Basement</text><text x="66" y="46" fill="#3C6250">Est. $1,800 – 2,400</text><rect x="262" y="19" width="78" height="24" rx="12" fill="#F8D94F"/><text x="301" y="36" text-anchor="middle" font-size="12" font-weight="700">SELL</text></g>
-          <g transform="translate(44 266)"><rect width="352" height="62" rx="8" fill="#FFF5E4" stroke="#214A36" stroke-width="1.5"/><svg x="8" y="10" width="48" height="42" viewBox="0 0 140 90"><use href="#books"/></svg><text x="66" y="27" font-weight="600">Book stack · Den</text><text x="66" y="46" fill="#3C6250">Est. $40 – 60</text><rect x="262" y="19" width="78" height="24" rx="12" fill="#FFF5E4" stroke="#214A36" stroke-width="1.5"/><text x="301" y="36" text-anchor="middle" font-size="12" font-weight="700">DONATE</text></g>
-        </g>
-        <g transform="translate(360 14) rotate(9)"><circle r="34" fill="#F8D94F" stroke="#214A36" stroke-width="2"/><circle r="27" fill="none" stroke="#214A36" stroke-width="1" stroke-dasharray="3 3"/><text y="-3" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="17" fill="#214A36">$4,320</text><text y="13" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="8" letter-spacing="1" fill="#214A36">FOUND SO FAR</text></g>
-      </svg>
-    </div>
-    <div>
-      <div class="eyebrow label">Worth Keeping</div>
-      <h2>Not everything is <i>for sale.</i></h2>
-      <p>A treasure hunt on the outside, a family inventory underneath. good find keeps a record of the things that matter, along with the stories behind them, so nothing important gets lost in a move, a downsizing or a clear-out.</p>
-      <ul>
-        <li><b>Keep</b><span>Save the heirlooms, with the story of where they came from.</span></li>
-        <li><b>Pass down</b><span>Decide together who gets what, before anyone has to guess.</span></li>
-        <li><b>Sell</b><span>Turn the rest into money for something new.</span></li>
-        <li><b>Donate</b><span>Give the everyday things a second life.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <section class="final">
   <div class="wrap">
@@ -640,13 +577,9 @@ footer nav a:hover{opacity:1;text-decoration:underline}
       <svg class="corner bl" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38V14a8 8 0 0 1 8-8h24" fill="none" stroke="#183828" stroke-width="3"/><circle cx="14" cy="14" r="5" fill="#F38A65" stroke="#183828" stroke-width="2"/></svg>
       <svg class="corner br" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38V14a8 8 0 0 1 8-8h24" fill="none" stroke="#183828" stroke-width="3"/><circle cx="14" cy="14" r="5" fill="#F38A65" stroke="#183828" stroke-width="2"/></svg>
       <div class="frame-in">
-        <div class="label" style="margin-bottom:18px">Why invite only?</div>
         <h2>Before you toss it, find out what it's <i>worth.</i></h2>
-        <p class="why">Each scan runs vision and pricing models that cost real money per object. Rather than cut corners on accuracy, we're opening good find in small waves. That keeps costs sane and estimates sharp.</p>
+        <p class="why">good find is invite only for now. Every scan runs real AI on every object, so we're letting people in a few at a time to keep costs down and estimates sharp. Leave your email and we'll send your invite when a spot opens.</p>
         <form class="invite" data-source="footer" novalidate>
-          <span class="stamp label">Invite only</span>
-          <h3>Invite only, to keep AI token usage down.</h3>
-          <p>One email when your spot opens. That's it.</p>
           <div class="field">
             <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
             <button class="btn" type="submit">Request an invite</button>
