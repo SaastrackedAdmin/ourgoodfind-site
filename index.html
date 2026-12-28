@@ -147,6 +147,7 @@ h2 i{font-weight:650;font-variation-settings:"SOFT" 100,"WONK" 1}
 .card .art{aspect-ratio:1/1;border:1.5px solid var(--green);border-radius:9px;margin:10px 0 14px;background:var(--cream);display:grid;place-items:center;overflow:hidden}
 .card:nth-child(2) .art{background:#FDF0B8}.card:nth-child(3) .art{background:var(--cream)}
 .card .art svg{width:74%;height:auto}
+.card .art img,.ad .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .card h4{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-style:italic;font-weight:800;font-size:26px;letter-spacing:-.015em;line-height:1.05;text-align:center}
 .card .era{text-align:center;font-size:13px;color:var(--green-soft);margin-top:4px}
 .card .est{margin-top:14px;border-top:1.5px solid var(--green);padding-top:10px;text-align:center}
@@ -164,14 +165,14 @@ h2 i{font-weight:650;font-variation-settings:"SOFT" 100,"WONK" 1}
 .stories-head{max-width:720px}
 .stories-head p{font-size:18px;color:var(--green-soft);margin-top:16px}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
-.tile{display:flex;flex-direction:column}
-.ad{aspect-ratio:4/5;border-radius:4px;padding:20px 20px 16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.ad h5{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:800;font-size:23px;line-height:1.02;letter-spacing:-.015em}
-.ad .pic{flex:1;margin:14px 0 10px;border-radius:3px;display:grid;place-items:center;position:relative;overflow:hidden}
+.tile{display:flex;flex-direction:column}.tile .cap{min-height:96px}
+.ad{flex:1;border-radius:4px;padding:20px 20px 16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ad h5{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:800;font-size:23px;line-height:1.02;letter-spacing:-.015em;min-height:2.04em}
+.ad .pic{flex:none;aspect-ratio:5/4;margin:14px 0 10px;border-radius:3px;display:grid;place-items:center;position:relative;overflow:hidden}
 .ad .pic svg{height:94%;width:auto;max-width:92%}
 .ad .price{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:900;font-size:46px;line-height:.95;letter-spacing:-.03em}
-.ad .sub{font-size:12px;margin-top:4px}
-.ad .foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.ad .sub{font-size:12px;margin-top:4px;min-height:2.6em}
+.ad .foot{margin-top:auto!important;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
 .ad .foot b{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:900;font-size:19px;letter-spacing:-.02em}
 .ad .foot small{font-size:11px;font-weight:600}
 .ad.g{background:var(--green);color:var(--cream)} .ad.g h5,.ad.g .price{color:var(--yellow)} .ad.g .pic{background:#2E5B45}
@@ -526,31 +527,31 @@ footer nav a:hover{opacity:1;text-decoration:underline}
     </div>
     <div class="cards">
       <article class="card">
-        <div class="no"><span>No. 028</span><span>Dining room</span></div>
-        <div class="art"><svg viewBox="0 0 120 140"><use href="#jar"/></svg></div>
-        <h4>Ginger Jar</h4><div class="era">Hand-painted, mid-century</div>
-        <div class="est"><div class="label">Est. value</div><button class="reveal" type="button" aria-label="Reveal estimated value of the ginger jar"><span class="val">$600 – 900</span><span class="cover">Tap to reveal</span></button></div>
+        <div class="no"><span>No. 001</span><span>Living room</span></div>
+        <div class="art"><img src="assets/finds/lamp.jpg" alt="Rattan and brass mushroom table lamp" loading="lazy" width="900" height="900"></div>
+        <h4>Fungo Lamp</h4><div class="era">Rattan &amp; brass, signed on the base</div>
+        <div class="est"><div class="label">Comparable sales</div><button class="reveal" type="button" aria-label="Reveal comparable sales for the rattan lamp"><span class="val">$600 – 16,000</span><span class="cover">Tap to reveal</span></button></div>
       </article>
       <article class="card">
-        <div class="no"><span>No. 041</span><span>Basement</span></div>
-        <div class="art"><svg viewBox="0 0 120 140"><use href="#chair"/></svg></div>
-        <h4>Lounge Chair</h4><div class="era">Teak frame, 1960s</div>
-        <div class="est"><div class="label">Est. value</div><button class="reveal" type="button" aria-label="Reveal estimated value of the lounge chair"><span class="val">$1,800 – 2,400</span><span class="cover">Tap to reveal</span></button></div>
+        <div class="no"><span>No. 002</span><span>Study</span></div>
+        <div class="art"><img src="assets/finds/mantel-clock.jpg" alt="Gilt Gübelin mantel clock with a painted landscape dial" loading="lazy" width="900" height="900"></div>
+        <h4>Mantel Clock</h4><div class="era">Gübelin, Swiss, painted dial</div>
+        <div class="est"><div class="label">Comparable sales</div><button class="reveal" type="button" aria-label="Reveal comparable sales for the mantel clock"><span class="val">$1,500 – 5,000</span><span class="cover">Tap to reveal</span></button></div>
       </article>
       <article class="card">
-        <div class="no"><span>No. 067</span><span>Hallway</span></div>
-        <div class="art"><svg viewBox="0 0 140 120"><use href="#frame"/></svg></div>
-        <h4>Landscape Oil</h4><div class="era">Gilt frame, signed</div>
-        <div class="est"><div class="label">Est. value</div><button class="reveal" type="button" aria-label="Reveal estimated value of the landscape oil painting"><span class="val">$500 – 1,200</span><span class="cover">Tap to reveal</span></button></div>
+        <div class="no"><span>No. 003</span><span>Coffee table</span></div>
+        <div class="art"><img src="assets/finds/turtle-clock.jpg" alt="Blue enamel turtle mystery clock" loading="lazy" width="900" height="900"></div>
+        <h4>Turtle Clock</h4><div class="era">Floating-turtle mystery clock</div>
+        <div class="est"><div class="label">Comparable sales</div><button class="reveal" type="button" aria-label="Reveal comparable sales for the turtle clock"><span class="val">$550 – 6,000</span><span class="cover">Tap to reveal</span></button></div>
       </article>
       <article class="card">
-        <div class="no"><span>No. 073</span><span>Den</span></div>
-        <div class="art"><svg viewBox="0 0 120 140"><use href="#lamp"/></svg></div>
-        <h4>Mushroom Lamp</h4><div class="era">Enamel, 1970s</div>
-        <div class="est"><div class="label">Est. value</div><button class="reveal" type="button" aria-label="Reveal estimated value of the mushroom lamp"><span class="val">$650 – 850</span><span class="cover">Tap to reveal</span></button></div>
+        <div class="no"><span>No. 004</span><span>Hallway</span></div>
+        <div class="art"><img src="assets/finds/seignac.jpg" alt="Small oil portrait of a child in an ornate gilt frame" loading="lazy" width="900" height="900"></div>
+        <h4>Child &amp; Dog</h4><div class="era">Plaque reads “C. Seignac”</div>
+        <div class="est"><div class="label">Comparable sales</div><button class="reveal" type="button" aria-label="Reveal comparable sales for the portrait"><span class="val">Ask an expert</span><span class="cover">Tap to reveal</span></button></div>
       </article>
     </div>
-    <p class="fine">Illustrative examples. Real estimates depend on condition, provenance and current market data.</p>
+    <p class="fine">Real objects from one founder’s family home. Ranges are public auction and dealer comparables, not appraisals. Nothing here has been authenticated yet.</p>
   </div>
 </section>
 
@@ -558,44 +559,44 @@ footer nav a:hover{opacity:1;text-decoration:underline}
   <div class="wrap">
     <div class="stories-head">
       <div class="eyebrow label">Every home has its treasures</div>
-      <h2>Relatable families. Unexpected objects. <i>A very satisfying number.</i></h2>
+      <h2>One real house. Unexpected objects. <i>Satisfying numbers.</i></h2>
     </div>
     <div class="tiles">
       <div class="tile">
         <div class="ad g">
-          <h5>Dad almost threw this out.</h5>
-          <div class="pic"><svg viewBox="0 0 120 140"><use href="#lamp"/></svg></div>
-          <div class="price">$850?!</div><div class="sub">Estimated value</div>
+          <h5>It was just the lamp by the couch.</h5>
+          <div class="pic"><img src="assets/finds/lamp.jpg" alt="Rattan and brass mushroom lamp in a living room" loading="lazy" width="900" height="900"></div>
+          <div class="price">$16,000?!</div><div class="sub">A comparable signed lamp at auction.</div>
           <div class="foot"><b>good find<span class="dot">.</span></b><small>ourgoodfind.com</small></div>
         </div>
-        <div class="cap"><div class="label">The near miss</div><p>Before your parents make another trip to Goodwill, find out what they're sitting on.</p></div>
+        <div class="cap"><div class="label">Hiding in plain sight</div><p>A designer’s name engraved on the brass base. You only see it if you look.</p></div>
       </div>
       <div class="tile">
         <div class="ad y">
-          <h5>Your mom had it before it was cool.</h5>
-          <div class="pic"><svg viewBox="0 0 140 120"><use href="#frame"/></svg></div>
-          <div class="price">$625.</div><div class="sub">Estimated value</div>
+          <h5>Check the drawer.</h5>
+          <div class="pic"><img src="assets/finds/parzinger-stamp.jpg" alt="Parzinger Originals stamp inside a desk drawer" loading="lazy" width="900" height="900"></div>
+          <div class="price">$14,000.</div><div class="sub">Asking price for a similar Parzinger desk.</div>
           <div class="foot"><b>good find<span style="color:var(--coral)">.</span></b><small>ourgoodfind.com</small></div>
         </div>
-        <div class="cap"><div class="label">Mother knows best</div><p>Turns out Mom was ahead of her time. See what the things you grew up with could be worth.</p></div>
+        <div class="cap"><div class="label">Read the fine print</div><p>Makers sign where nobody looks: drawers, undersides, the back of the frame.</p></div>
       </div>
       <div class="tile">
         <div class="ad c">
-          <h5>From the basement to the Bahamas.</h5>
-          <div class="pic"><svg viewBox="0 0 120 140"><use href="#chair"/></svg></div>
-          <div class="price">$2,400.</div><div class="sub">Sell the chair. Fund the getaway.</div>
+          <h5>Looks like a dish. It’s a Swiss clock.</h5>
+          <div class="pic"><img src="assets/finds/turtle-clock.jpg" alt="Blue enamel turtle mystery clock on a glass coffee table" loading="lazy" width="900" height="900"></div>
+          <div class="price">$6,000.</div><div class="sub">A recent Gübelin turtle clock sale.</div>
           <div class="foot"><b>good find<span class="dot">.</span></b><small>ourgoodfind.com</small></div>
         </div>
-        <div class="cap"><div class="label">Old stuff. New memories.</div><p>That chair nobody sits in could pay for somewhere much better to sit.</p></div>
+        <div class="cap"><div class="label">Not what it seems</div><p>The turtle floats to the hour. It sat on the coffee table, holding dice.</p></div>
       </div>
       <div class="tile">
         <div class="ad o">
-          <h5>Plot twist: Grandma had great taste.</h5>
-          <div class="pic"><svg viewBox="0 0 120 140"><use href="#jar"/></svg></div>
-          <div class="price">$1,200.</div><div class="sub">Estimated value</div>
+          <h5>The plaque says Seignac.</h5>
+          <div class="pic"><img src="assets/finds/seignac.jpg" alt="Small portrait of a child in an ornate gilt frame" loading="lazy" width="900" height="900"></div>
+          <div class="price" style="font-size:38px">5 figures?</div><div class="sub">If it’s an original. Many aren’t.</div>
           <div class="foot"><b>good find<span style="color:var(--cream)">.</span></b><small>ourgoodfind.com</small></div>
         </div>
-        <div class="cap"><div class="label">Grandma wasn't kidding</div><p>Remember when she said it would be worth something one day? Maybe that day is today.</p></div>
+        <div class="cap"><div class="label">Worth a closer look</div><p>Sometimes the answer is “ask an expert.” We’ll tell you when it is.</p></div>
       </div>
     </div>
   </div>
@@ -671,7 +672,7 @@ footer nav a:hover{opacity:1;text-decoration:underline}
       <a href="mailto:hello@ourgoodfind.com">hello@ourgoodfind.com</a>
     </nav>
   </div>
-  <p class="legal">© 2026 good find. Values shown are illustrative estimates, not appraisals or offers.</p>
+  <p class="legal">© 2026 good find. Values shown are public comparables, not appraisals or offers.</p>
 </footer>
 
 <script>
