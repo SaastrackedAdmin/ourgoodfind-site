@@ -326,6 +326,13 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 .err-thumb{width:120px;height:120px;border:2px solid var(--green);border-radius:10px;margin-bottom:14px}
 .err-thumb:not([src]){display:none}
 .err-msg{font:600 18px/1.35 var(--sans);margin:0 0 16px;max-width:440px}
+.alt{margin:14px 0 0}
+.lead-form{max-width:440px}
+.lead-form[hidden]{display:none}
+.hero-lead{margin-top:12px}
+.err-lead{margin-top:26px;padding-top:20px;border-top:1.5px dashed var(--rule)}
+.err-lead h4{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:800;font-size:22px;margin:0}
+.err-lead p{font-size:15px;color:var(--green-soft);margin:4px 0 12px}
 @media (max-width:720px){.snap .btn.big{width:100%}.rcard{box-shadow:4px 4px 0 var(--green)}}
 
 /* responsive */
@@ -501,6 +508,15 @@ footer nav a:hover{opacity:1;text-decoration:underline}
           <input type="file" id="photo" accept="image/*" class="vh">
         </label>
         <p class="helper">Try a lamp, chair, painting, or anything with a maker's mark.</p>
+        <p class="alt"><button type="button" class="linkish alt-toggle" aria-expanded="false" aria-controls="hero-lead">Not ready to snap? Get early access instead</button></p>
+        <form class="lead-form hero-lead" id="hero-lead" data-where="hero" hidden novalidate>
+            <div class="field">
+              <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+              <button class="btn" type="submit">Get early access</button>
+            </div>
+            <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+            <div class="msg" role="status" aria-live="polite"></div>
+        </form>
         <p class="note">We use your photo only to price the item. It's stored privately, and you can delete it from your result.</p>
         <div class="qr" hidden>
           <div class="qr-code" aria-hidden="true"></div>
@@ -571,6 +587,16 @@ footer nav a:hover{opacity:1;text-decoration:underline}
         <img alt="" class="thumb err-thumb">
         <p class="err-msg"></p>
         <button type="button" class="btn r-retry">Try another photo</button>
+        <form class="lead-form err-lead" data-where="error" novalidate>
+          <h4>Or leave your email</h4>
+          <p>We'll let you know when whole-room scanning opens, and price everything at once.</p>
+          <div class="field">
+            <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+            <button class="btn" type="submit">Get early access</button>
+          </div>
+          <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+          <div class="msg" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
   </div>
@@ -773,6 +799,9 @@ footer nav a:hover{opacity:1;text-decoration:underline}
     } catch (_) {}
   }
 
+  { let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) {}
+    track("page_view", { path: location.pathname, ref, mobile: matchMedia("(pointer: coarse)").matches }); }
+
   const snap = document.getElementById("snap");
   const input = document.getElementById("photo");
   const $ = (sel) => snap.querySelector(sel);
@@ -829,7 +858,7 @@ footer nav a:hover{opacity:1;text-decoration:underline}
     no_item: "We couldn't spot an item to price. Try a lamp, chair, painting, or anything with a maker's mark.",
     people_only: "Looks like people, not things. Point it at an object instead.",
     rate_limited: "You've priced a lot of finds today! Give it an hour and try again.",
-    busy: "We've hit today's limit on free estimates. Try again tomorrow, or get early access below.",
+    busy: "We've hit today's limit on free estimates. Try again tomorrow, or leave your email below and we'll save you a spot.",
     timeout: "That took longer than it should. Try again in a moment.",
     too_large: "That photo is too big. Try a different one.",
     decode: "We couldn't open that photo. Try a JPG or a screenshot of it.",
@@ -839,6 +868,7 @@ footer nav a:hover{opacity:1;text-decoration:underline}
     clearInterval(busyTimer);
     $(".err-msg").textContent = MESSAGES[code] || MESSAGES.default;
     if (photoURL) $(".err-thumb").src = photoURL; else $(".err-thumb").removeAttribute("src");
+    { const m = $(".err-lead .msg"); m.className = "msg"; m.textContent = ""; $(".err-lead button[type=submit]").disabled = false; }
     setState("error");
     track("analysis_failed", { reason: code }, scanId);
   }
@@ -961,6 +991,37 @@ footer nav a:hover{opacity:1;text-decoration:underline}
     }
   });
 
+  // Early access without a result: hero link and failed-estimate screen
+  const altToggle = $(".alt-toggle"), heroLead = $(".hero-lead");
+  altToggle.addEventListener("click", () => {
+    heroLead.hidden = !heroLead.hidden;
+    altToggle.setAttribute("aria-expanded", String(!heroLead.hidden));
+    if (!heroLead.hidden) { heroLead.querySelector("input[name=email]").focus(); track("cta_clicked", { target: "hero_early_access" }); }
+  });
+  $$(".lead-form").forEach((f) => f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const where = f.dataset.where;
+    const emailEl = f.querySelector('input[name="email"]'), msg = f.querySelector(".msg"), btn = f.querySelector("button[type=submit]");
+    const email = emailEl.value.trim();
+    msg.className = "msg"; msg.textContent = "";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "That email doesn't look quite right."; emailEl.focus(); return; }
+    if (btn.disabled) return;
+    btn.disabled = true;
+    try {
+      const res = await fetch(PRICE_API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "email", email, kind: "early_access", where, id: where === "error" ? scanId : null, company: f.querySelector('input[name="company"]').value }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "server");
+      track("email_submitted", { kind: "early_access", where }, where === "error" ? scanId : null);
+      msg.className = "msg ok";
+      msg.textContent = data.already ? "You're already on the list. Good eye." : "You're on the list. Check your inbox for a confirmation.";
+      emailEl.value = "";
+    } catch (err) {
+      msg.className = "msg err"; msg.textContent = err.message === "rate_limited" ? "Too many tries. Give it a few minutes." : "Something went wrong. Try again in a moment.";
+      btn.disabled = false;
+    }
+  }));
+
   function tryAnother() {
     track("try_another", {}, scanId);
     setState("start");
@@ -1007,6 +1068,7 @@ footer nav a:hover{opacity:1;text-decoration:underline}
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || "server");
+        track("email_submitted", { kind: "invite", where: form.dataset.source || "footer" });
         msg.className = "msg ok";
         msg.textContent = data.already ? "You're already on the list. Good eye." : "You're on the list. Check your inbox for a confirmation.";
         input.value = ""; btn.textContent = "Requested ✓";
