@@ -96,7 +96,9 @@ h1 em svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em}
 .pin.p1{animation-delay:.6s}.pin.p2{animation-delay:1.2s}.pin.p3{animation-delay:1.8s}
 .pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--green);box-shadow:0 0 0 6px rgba(248,217,79,.45)}
 .pin span{position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--cream);border:2px solid var(--green);border-radius:6px;padding:5px 10px 6px;font:600 13px/1.2 var(--sans);box-shadow:3px 3px 0 var(--green)}
+.hero-prices{display:none}
 .pin span small{display:block;font-weight:500;font-size:11.5px;color:var(--green-soft)}
+.pin span .pp{display:block;margin-top:3px;font-family:var(--serif);font-weight:900;font-size:16px;letter-spacing:-.01em;color:var(--green)}
 .pin.left span{left:auto;right:24px}
 @keyframes pinIn{from{opacity:0;transform:translate(-50%,-30%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .scanbar{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;background:var(--green);color:var(--cream);border-radius:8px;padding:10px 14px;font:600 13px/1.2 var(--sans)}
@@ -115,6 +117,8 @@ h1 em svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em}
 .sheet{position:absolute;left:12px;right:12px;bottom:12px;background:var(--cream);border:2px solid var(--green);border-radius:12px;padding:12px 14px}
 .sheet h6{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:850;font-size:19px;letter-spacing:-.015em;line-height:1.1}
 .sheet p{font-size:12.5px!important;color:var(--green-soft)!important;margin-top:3px;max-width:none!important}
+.sheet-price{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 8px;font-size:12.5px;color:var(--green-soft)}
+.sheet-price b{font-family:var(--serif);font-weight:900;font-size:21px;color:var(--green)}
 .pill{display:inline-block;font:700 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--green);border-radius:99px;padding:6px 10px;white-space:nowrap}
 .pill.k{background:var(--coral)}.pill.s{background:var(--yellow)}.pill.d{background:var(--cream)}.pill.g{background:var(--green);color:var(--yellow)}
 .sheet .pill{margin-top:9px}
@@ -305,6 +309,19 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 .r-conf{display:inline-block;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;border:1.5px solid var(--green);border-radius:999px;padding:3px 10px;margin:0}
 .r-conf.low{background:#f6d6c8}.r-conf.medium{background:#fbeeb0}.r-conf.high{background:#cfe3d4}
 .r-why{font-size:15px;color:var(--green-ink);margin:12px 0 0}
+.r-likely{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--green-soft);margin:16px 0 0}
+.r-likely + .r-price{margin-top:4px}
+.r-upside{font-size:15px;margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--yellow);background:#fffaf1}
+.r-comps{margin:16px 0 0}
+.r-comps h5{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;color:var(--green-soft)}
+.r-comps ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.r-comps li{font-size:14px;line-height:1.35}
+.r-comps li b{font-variant-numeric:tabular-nums}
+.r-comps a{color:var(--green);text-underline-offset:3px}
+.r-comps small{display:block;color:var(--green-soft);font-size:12.5px}
+.r-better{margin-top:16px;width:100%;flex-direction:column;gap:4px}
+.r-better small{font:500 13px var(--sans);opacity:.8}
+.r-upside[hidden],.r-comps[hidden],.r-better[hidden],.r-likely[hidden]{display:none}
 .r-cheap{font-family:var(--serif);font-style:italic;font-size:18px;margin:14px 0 0}
 .r-again-big{width:100%;margin-top:16px}
 .r-again-big[hidden],.r-cheap[hidden],.more[hidden],.cta-app[hidden],.cta-form[hidden]{display:none}
@@ -351,6 +368,10 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 
 /* responsive */
 @media (max-width:1040px){
+  .hero-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:18px 0 0}
+  .hero-prices li{background:var(--cream);border:1.5px solid var(--green);border-radius:8px;padding:8px 9px;min-width:0;box-shadow:2px 2px 0 var(--yellow)}
+  .hero-prices span{font:600 11.5px/1.2 var(--sans);color:var(--green-soft);min-width:0}
+  .hero-prices b{display:block;margin-top:2px;font-family:var(--serif);font-weight:900;font-size:16px;color:var(--green);white-space:nowrap}
   .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "form" "photo";grid-template-rows:auto}
   .hero-photo{max-width:520px;width:100%;margin:36px auto 0}
   .steps{grid-template-columns:1fr 1fr}
@@ -511,6 +532,11 @@ fbq('track', 'PageView');
     <div class="hero-copy">
       <h1>What's that lamp <em>worth?<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C70 8 160 6 296 14" stroke="#F38A65" stroke-width="7" stroke-linecap="round" fill="none"/></svg></em> Snap it.</h1>
       <p class="lede">Snap anything in your house, or your parents'. Or film the whole room. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. First scan free, no credit card.</p>
+      <ul class="hero-prices" aria-label="Found in one living room">
+        <li><span>Signed lamp<b>$12k–22k</b></span></li>
+        <li><span>Burl desk<b>$2.5k–5k</b></span></li>
+        <li><span>Portrait<b>$50–100</b></span></li>
+      </ul>
     </div>
     <script>
     (function () {
@@ -530,9 +556,9 @@ fbq('track', 'PageView');
     <figure class="hero-photo">
       <div class="ph">
         <img src="assets/finds/room.jpg" alt="A real living room with a rattan mushroom lamp, a framed portrait and a burl wood desk" width="1080" height="1180" fetchpriority="high">
-        <div class="pin p1" style="left:40%;top:42%"><i></i><span>Rattan mushroom lamp<small>Signed on the base</small></span></div>
-        <div class="pin p2 left" style="left:88%;top:27%"><i></i><span>Framed oil portrait<small>Worth a closer look</small></span></div>
-        <div class="pin p3 left" style="left:76%;top:57%"><i></i><span>Burl wood desk<small>Maker’s stamp inside</small></span></div>
+        <div class="pin p1" style="left:40%;top:42%"><i></i><span>Rattan mushroom lamp<small>Signed on the base</small><b class="pp">$12,000–22,000</b></span></div>
+        <div class="pin p2 left" style="left:88%;top:27%"><i></i><span>Framed portrait<small>No signature found</small><b class="pp">$50–100</b></span></div>
+        <div class="pin p3 left" style="left:76%;top:57%"><i></i><span>Burl wood desk<small>Parzinger stamp inside</small><b class="pp">$2,500–5,000</b></span></div>
         <div class="scanbar"><span class="rec">Scanning the living room</span><span><b>3 finds</b> so far</span></div>
       </div>
     </figure>
@@ -597,9 +623,13 @@ fbq('track', 'PageView');
               <p class="r-meta"></p>
             </div>
           </div>
+          <p class="r-likely" hidden>Likely sells for</p>
           <p class="r-price"></p>
           <p class="r-conf"></p>
           <p class="r-why"></p>
+          <p class="r-upside" hidden></p>
+          <div class="r-comps" hidden><h5>Recent comparable sales</h5><ul></ul></div>
+          <button type="button" class="btn ghost r-better" hidden></button>
           <p class="r-cheap" hidden></p>
           <button type="button" class="btn r-again-big" hidden>Try another</button>
         </article>
@@ -709,28 +739,28 @@ fbq('track', 'PageView');
         <div class="no"><span>No. 001</span><span>Living room</span></div>
         <div class="art"><img src="assets/finds/lamp.jpg" alt="Rattan and brass mushroom table lamp" loading="lazy" width="900" height="900"></div>
         <h4>Fungo Lamp</h4><div class="era">Rattan &amp; brass, signed on the base</div>
-        <div class="est"><div class="label">Comparable sales</div><button class="reveal" type="button" aria-label="Reveal comparable sales for the rattan lamp"><span class="val">$600 – 16,000</span><span class="cover">Tap to reveal</span></button></div>
+        <div class="est"><div class="label">Likely sells for</div><button class="reveal" type="button" aria-label="Reveal the likely price for the rattan lamp"><span class="val">$12,000 – 22,000</span><span class="cover">Tap to reveal</span></button></div>
       </article>
       <article class="card">
         <div class="no"><span>No. 002</span><span>Study</span></div>
         <div class="art"><img src="assets/finds/mantel-clock.jpg" alt="Gilt Gübelin mantel clock with a painted landscape dial" loading="lazy" width="900" height="900"></div>
         <h4>Mantel Clock</h4><div class="era">Gübelin, Swiss, painted dial</div>
-        <div class="est"><div class="label">Comparable sales</div><button class="reveal" type="button" aria-label="Reveal comparable sales for the mantel clock"><span class="val">$1,500 – 5,000</span><span class="cover">Tap to reveal</span></button></div>
+        <div class="est"><div class="label">Likely sells for</div><button class="reveal" type="button" aria-label="Reveal the likely price for the mantel clock"><span class="val">$500 – 1,000</span><span class="cover">Tap to reveal</span></button></div>
       </article>
       <article class="card">
         <div class="no"><span>No. 003</span><span>Coffee table</span></div>
         <div class="art"><img src="assets/finds/turtle-clock.jpg" alt="Blue enamel turtle mystery clock" loading="lazy" width="900" height="900"></div>
         <h4>Turtle Clock</h4><div class="era">Floating-turtle mystery clock</div>
-        <div class="est"><div class="label">Comparable sales</div><button class="reveal" type="button" aria-label="Reveal comparable sales for the turtle clock"><span class="val">$550 – 6,000</span><span class="cover">Tap to reveal</span></button></div>
+        <div class="est"><div class="label">Likely sells for</div><button class="reveal" type="button" aria-label="Reveal the likely price for the turtle clock"><span class="val">$1,500 – 3,000</span><span class="cover">Tap to reveal</span></button></div>
       </article>
       <article class="card">
         <div class="no"><span>No. 004</span><span>Hallway</span></div>
         <div class="art"><img src="assets/finds/seignac.jpg" alt="Small oil portrait of a child in an ornate gilt frame" loading="lazy" width="900" height="900"></div>
         <h4>Child &amp; Dog</h4><div class="era">Plaque reads “C. Seignac”</div>
-        <div class="est"><div class="label">Comparable sales</div><button class="reveal" type="button" aria-label="Reveal comparable sales for the portrait"><span class="val">Ask an expert</span><span class="cover">Tap to reveal</span></button></div>
+        <div class="est"><div class="label">Likely sells for</div><button class="reveal" type="button" aria-label="Reveal the likely price for the portrait"><span class="val">$600 – 1,200</span><span class="cover">Tap to reveal</span></button></div>
       </article>
     </div>
-    <p class="fine">Real objects from one founder’s family home. Ranges are public auction and dealer comparables, not appraisals. Nothing here has been authenticated yet.</p>
+    <p class="fine">Real objects from one founder’s family home, priced by good find from recent comparable sales: what each would likely sell for, not appraisals. Nothing here has been authenticated yet. The portrait could be worth $4,000–12,000 if an expert confirms an original Seignac.</p>
   </div>
 </section>
 
@@ -745,7 +775,7 @@ fbq('track', 'PageView');
         <div class="screen" aria-hidden="true">
           <div class="bar"><b>good find<span class="dot">.</span></b><span>Hallway</span></div>
           <div class="cam"><img src="assets/finds/portrait-braid.jpg" alt="" loading="lazy" width="900" height="900"><div class="box"></div>
-            <div class="sheet"><h6>Oil portrait, gilt frame</h6><p>Plaque reads “R.A. Grier.” Checking the artist and recent sales.</p><span class="pill s">Worth a closer look</span></div>
+            <div class="sheet"><h6>Oil portrait, gilt frame</h6><p>19th-century style, plaque reads “R.A. Grier.” 2 comparable sales.</p><div class="sheet-price"><span>Likely sells for</span><b>$800 – 1,600</b></div><span class="pill s">Worth a closer look</span></div>
           </div>
         </div>
         <div class="num">Step one</div>
@@ -772,7 +802,7 @@ fbq('track', 'PageView');
           <img src="assets/finds/parzinger-stamp.jpg" alt="" loading="lazy" width="900" height="900">
           <div class="in">
             <h6>Parzinger Originals desk</h6>
-            <div class="comp"><span>Comparable sales</span><b>$3,900 – 14,000</b></div>
+            <div class="comp"><span>Likely sells for</span><b>$2,500 – 5,000</b></div>
             <div class="acts"><span>List it</span><span>Ask a dealer</span></div>
           </div>
         </div>
@@ -865,7 +895,7 @@ fbq('track', 'PageView');
   const libInput = document.getElementById("photo-lib");
   const $ = (sel) => snap.querySelector(sel);
   const $$ = (sel) => [...snap.querySelectorAll(sel)];
-  let sampleMode = false, scanId = null, result = null, answers = {}, pendingAnswers = false, photoURL = null, busyTimer = null;
+  let followupOf = null, sampleMode = false, scanId = null, result = null, answers = {}, pendingAnswers = false, photoURL = null, busyTimer = null;
 
   const setState = (st) => { snap.dataset.state = st; };
 
@@ -898,7 +928,7 @@ fbq('track', 'PageView');
   // One event per picker open (listening on the label double-counted), plus cancels.
   [[input, "camera"], [libInput, "library"]].forEach(([el, via]) => {
     el.addEventListener("click", () => track("photo_started", { via }));
-    el.addEventListener("cancel", () => track("picker_cancelled", { via }));
+    el.addEventListener("cancel", () => { followupOf = null; track("picker_cancelled", { via }); });
     el.addEventListener("change", () => { const f = el.files && el.files[0]; el.value = ""; if (f) handleFile(f, via); });
   });
 
@@ -996,6 +1026,7 @@ fbq('track', 'PageView');
   }
 
   const MESSAGES = {
+    followup_expired: "That earlier photo has expired. Snap the whole item again, then the close-up.",
     video: "We couldn't read that video. Try a 5 to 10 second clip, or snap a photo instead.",
     video_long: "Keep videos to 10 seconds or less. A slow pan across one corner of the room works best.",
     blurry: "That one's a little blurry. Hold steady, get some light on it, and try again.",
@@ -1020,7 +1051,9 @@ fbq('track', 'PageView');
   function resetBusy() {
     answers = {}; pendingAnswers = false;
     $$(".q button").forEach((b) => b.setAttribute("aria-pressed", "false"));
-    const msgs = ["Looking closely", "Checking for a maker's mark", "Comparing recent sales", "Almost there"];
+    const msgs = followupOf
+      ? ["Looking at the close-up", "Reading the mark", "Searching recent sales", "Comparing sold prices", "Almost there"]
+      : ["Looking closely", "Checking for a maker's mark", "Searching recent sales", "Comparing sold prices", "Almost there"];
     let i = 0; $(".busy-msg .dots").textContent = msgs[0];
     clearInterval(busyTimer);
     busyTimer = setInterval(() => { i = Math.min(i + 1, msgs.length - 1); $(".busy-msg .dots").textContent = msgs[i]; }, 4500);
@@ -1030,6 +1063,7 @@ fbq('track', 'PageView');
     exitSample();
     scanId = null; result = null;
     const media = isVideo(file) ? "video" : "photo";
+    const fu = media === "photo" ? followupOf : null; followupOf = null;
     let blob;
     try { blob = media === "video" ? await videoFrames(file) : await prepare(file); }
     catch (e) {
@@ -1040,14 +1074,15 @@ fbq('track', 'PageView');
     if (photoURL) URL.revokeObjectURL(photoURL);
     photoURL = URL.createObjectURL(blob);
     $$(".thumb").forEach((img) => { img.src = photoURL; });
-    resetBusy(); setState("busy");
+    followupOf = fu; resetBusy(); followupOf = null; setState("busy");
     snap.scrollIntoView({ behavior: "smooth", block: "start" });
 
     const fd = new FormData();
     fd.append("photo", blob, "photo.jpg");
     fd.append("utm", JSON.stringify(UTM));
     fd.append("media", media);
-    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 70000);
+    if (fu) fd.append("followup", fu);
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 115000); // comparable-sales search can take ~30s
     let res, data;
     try {
       res = await fetch(PRICE_API, { method: "POST", body: fd, signal: ctl.signal });
@@ -1055,7 +1090,7 @@ fbq('track', 'PageView');
     } catch (e) { clearTimeout(t); return showError(e.name === "AbortError" ? "timeout" : "default"); }
     clearTimeout(t);
     if (data && data.id) scanId = data.id;
-    track("photo_uploaded", { kb: Math.round(blob.size / 1024), media, via }, scanId);
+    track("photo_uploaded", { kb: Math.round(blob.size / 1024), media, via, followup: !!fu }, scanId);
     if (!res.ok || !data.result) return showError(data && data.error);
     if (pendingAnswers) sendAnswers();
     if (!data.result.is_item) return showError(data.result.issue);
@@ -1084,9 +1119,25 @@ fbq('track', 'PageView');
     $(".r-name").textContent = r.name;
     const maker = r.maker && r.maker.toLowerCase() !== "unknown" ? "Likely maker: " + r.maker : "Maker unknown";
     $(".r-meta").textContent = [maker, r.era && r.era.toLowerCase() !== "unknown" ? r.era : null].filter(Boolean).join(" · ");
-    $(".r-price").textContent = r.price_low === r.price_high ? money(r.price_low) : money(r.price_low) + " – " + money(r.price_high);
+    const lo = r.likely_high ? r.likely_low : r.price_low, hi = r.likely_high ? r.likely_high : r.price_high;
+    $(".r-likely").hidden = !r.likely_high;
+    $(".r-price").textContent = lo === hi ? money(lo) : money(lo) + " – " + money(hi);
     const conf = $(".r-conf"); conf.className = "r-conf " + r.confidence; conf.textContent = r.confidence + " confidence";
     $(".r-why").textContent = r.reasoning;
+    $(".r-upside").hidden = !r.upside; $(".r-upside").textContent = r.upside || "";
+    const comps = (r.comps || []).filter((c) => /^https:\/\//.test(c.url));
+    $(".r-comps").hidden = comps.length === 0;
+    { const ul = $(".r-comps ul"); ul.innerHTML = "";
+      comps.forEach((c) => {
+        const li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("b"), sm = document.createElement("small");
+        b.textContent = money(c.price); a.href = c.url; a.target = "_blank"; a.rel = "noopener nofollow"; a.textContent = c.source || new URL(c.url).hostname;
+        a.addEventListener("click", () => track("cta_clicked", { target: "comp_link" }, scanId));
+        sm.textContent = c.title + (c.sold_date ? " · " + c.sold_date : "");
+        li.append(b, " · ", a, sm); ul.appendChild(li);
+      }); }
+    const better = $(".r-better");
+    better.hidden = !r.better_photo || sampleMode || !scanId;
+    if (r.better_photo) { better.textContent = "Snap a closer photo to sharpen this"; const sm = document.createElement("small"); const d = r.better_photo.replace(/^(a |an |the )?close-?up (photo )?of /i, ""); sm.textContent = "Best shot: " + d.charAt(0).toLowerCase() + d.slice(1).replace(/\.$/, ""); better.appendChild(sm); }
     const cheap = r.price_high < 50;
     $(".r-cheap").hidden = !cheap; $(".r-again-big").hidden = !cheap;
     if (cheap) $(".r-cheap").textContent = CHEAP[Math.floor(Math.random() * CHEAP.length)];
@@ -1168,10 +1219,21 @@ fbq('track', 'PageView');
 
   const SAMPLE = {
     is_item: true, issue: "none", name: "Rattan and brass mushroom table lamp", maker: "unknown", era: "Signed on the base",
-    price_low: 600, price_high: 16000, confidence: "medium",
-    reasoning: "A sample from one founder's family home. Rattan-and-brass mushroom lamps like this have sold for $600 to $16,000 at auction and through dealers. The signature on the base decides which end of that range it lands on.",
+    likely_low: 1200, likely_high: 2400, price_low: 600, price_high: 28000, confidence: "low",
+    upside: "If it's a genuine signed Gabriella Crespi Fungo (look for an incised signature on the brass cap or base): $12,000–28,000.",
+    better_photo: "the signature on the brass cap or base",
+    comps: [
+      { title: "Signed Gabriella Crespi Fungo table lamp, Rising Sun series", price: 24320, sold_date: "Mar 2026", source: "Los Angeles Modern Auctions", url: "https://www.lamodern.com/auctions/2026/03/design/122" },
+      { title: "Gabriella Crespi Fungo table lamp, Rising Sun series, 1970s", price: 11400, sold_date: "Oct 2020", source: "Bonhams", url: "https://www.bonhams.com/auction/26267/lot/127/gabriella-crespi-fungo-table-lamp-from-the-rising-sun-series-1970s/" },
+    ],
+    reasoning: "A sample from one founder's family home. No signature shows in this photo, so the likely price assumes an unsigned vintage lamp; signed originals sell for far more.",
     other_items: [{ name: "Framed oil portrait" }, { name: "Burl wood desk" }],
   };
+  $(".r-better").addEventListener("click", () => {
+    if (!scanId) return;
+    followupOf = scanId; track("cta_clicked", { target: "better_photo" }, scanId);
+    input.click();
+  });
   function exitSample() { sampleMode = false; delete snap.dataset.sample; }
   $(".sample-btn").addEventListener("click", () => {
     sampleMode = true; snap.dataset.sample = "1"; scanId = null;
