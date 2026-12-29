@@ -369,16 +369,18 @@ footer nav a:hover{opacity:1;text-decoration:underline}
   .pin{opacity:1}
 }
 </style>
-<!-- Meta Pixel: PageView on load; Lead fires only after a successful email signup (see track()). No emails or photos are sent. -->
+<!-- Meta Pixel: PageView on load; Lead fires only after a successful email signup (see track()). No emails or photos are sent.
+     Not loaded when the browser sends a Global Privacy Control signal (see /privacy/). -->
 <script>
+if (!navigator.globalPrivacyControl) {
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set', 'autoConfig', false, '1494106258804020'); // no automatic events: Lead comes only from our code
 fbq('init', '1494106258804020');
 fbq('track', 'PageView');
+}
 </script>
 </head>
 <body>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1494106258804020&amp;ev=PageView&amp;noscript=1"></noscript>
 
 <!-- ============ shared drawings ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -525,7 +527,7 @@ fbq('track', 'PageView');
             <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
             <div class="msg" role="status" aria-live="polite"></div>
         </form>
-        <p class="note">We use your photo only to price the item. It's stored privately, and you can delete it from your result.</p>
+        <p class="note">We use your photo only to price the item. It's stored privately, and you can delete it from your result. <a href="/privacy/">Privacy policy</a></p>
         <div class="qr" hidden>
           <div class="qr-code" aria-hidden="true"></div>
           <p><b>On a computer?</b> Scan this with your phone to snap things around the house. Or upload a photo here.</p>
@@ -768,6 +770,7 @@ fbq('track', 'PageView');
     </a>
     <div class="tagline">A good eye for great finds.</div>
     <nav aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
       <a href="https://instagram.com/goodfindsai">Instagram</a>
       <a href="mailto:hello@ourgoodfind.com">hello@ourgoodfind.com</a>
     </nav>
