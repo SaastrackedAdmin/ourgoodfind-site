@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>good find. — You never know what you're sitting on.</title>
-<meta name="description" content="Video a room. good find identifies what's in it and reveals what it could be worth. Mom's attic, Dad's garage, Grandma's china cabinet: it's a treasure hunt now. Invite only.">
+<meta name="description" content="What's that lamp worth? Snap a photo and good find tells you what it is, who likely made it, and what it could sell for. No signup.">
 <meta property="og:title" content="good find. — You never know what you're sitting on.">
 <meta property="og:description" content="Video a room, discover hidden gems and estimated values. Invite only.">
 <meta property="og:image" content="https://ourgoodfind.com/assets/og.png">
@@ -88,7 +88,7 @@ h1 em svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em}
 /* hero photo */
 .hero .wrap{grid-template-areas:"copy photo" "form photo";grid-template-rows:auto 1fr;row-gap:0}
 .hero-copy{grid-area:copy}
-.hero .invite{grid-area:form;align-self:start}
+.hero .snap{grid-area:form;align-self:start}
 .hero-photo{grid-area:photo;position:relative;margin:0 0 64px;align-self:start}
 .hero-photo .ph{position:relative;aspect-ratio:1080/1180;border:2px solid var(--green);border-radius:260px 260px 12px 12px;overflow:hidden;box-shadow:10px 10px 0 var(--yellow);background:var(--paper)}
 .hero-photo img{width:100%;height:100%;object-fit:cover}
@@ -265,9 +265,72 @@ footer nav a{text-decoration:none;opacity:.85}
 footer nav a:hover{opacity:1;text-decoration:underline}
 .legal{max-width:1200px;margin:20px auto 0;padding:0 32px;font-size:12px;color:rgba(255,245,228,.55)}
 
+/* snap: price one item */
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.snap{margin:34px 0 64px;max-width:540px;position:relative}
+.snap .st{display:none}
+.snap[data-state="start"] .st-start,.snap[data-state="busy"] .st-busy,.snap[data-state="result"] .st-result,.snap[data-state="error"] .st-error{display:block}
+.btn.big{font-size:19px;padding:19px 30px;box-shadow:5px 5px 0 var(--yellow)}
+.snap-btn{position:relative}
+.snap-btn svg{width:24px;height:24px}
+.snap-btn:focus-within{outline:3px solid var(--coral);outline-offset:3px}
+.helper{font-size:16px;color:var(--green-ink);margin:16px 0 0}
+.note{font-size:13px;color:var(--green-soft);margin:8px 0 0;max-width:440px}
+.qr{display:flex;gap:16px;align-items:center;margin-top:22px;padding:14px;border:1.5px dashed var(--rule);border-radius:10px;max-width:440px}
+.qr[hidden]{display:none}
+.qr-code{width:92px;height:92px;flex:none;background:#fff;padding:6px;border:2px solid var(--green);border-radius:6px}
+.qr-code svg{width:100%;height:100%;display:block}
+.qr p{font-size:14px;color:var(--green-soft);margin:0}
+.qr b{color:var(--green)}
+.thumb{display:block;object-fit:cover;background:var(--paper)}
+.busy-photo{position:relative;width:100%;max-width:340px;aspect-ratio:4/3;border:2px solid var(--green);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--yellow)}
+.busy-photo .thumb{width:100%;height:100%}
+.sweep{position:absolute;left:0;right:0;height:38%;top:-40%;background:linear-gradient(180deg,rgba(248,217,79,0),rgba(248,217,79,.55) 85%,var(--yellow));border-bottom:2px solid var(--green);animation:sweep 1.8s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes sweep{to{top:102%}}
+.busy-msg{font:600 17px var(--sans);margin:18px 0 4px}
+.dots::after{content:"";animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.qs{display:grid;gap:14px;margin-top:14px}
+.q{border:0;padding:0;margin:0}
+.q legend{font:600 14px var(--sans);color:var(--green-soft);margin-bottom:8px}
+.q button{font:600 14px var(--sans);color:var(--green);background:var(--cream);border:2px solid var(--green);border-radius:999px;padding:8px 14px;margin:0 6px 6px 0;cursor:pointer}
+.q button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+.rcard{position:relative;background:var(--cream);border:2px solid var(--green);border-radius:12px;padding:26px 20px 20px;box-shadow:6px 6px 0 var(--green)}
+.rcard .stamp{position:absolute;top:-14px;left:16px;background:var(--yellow);color:var(--green-ink);border:2px solid var(--green);border-radius:4px;padding:4px 10px;transform:rotate(-1.5deg)}
+.rtop{display:flex;gap:14px;align-items:center}
+.rtop .thumb{width:92px;height:92px;border:2px solid var(--green);border-radius:8px;flex:none}
+.r-name{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+.r-meta{font-size:14px;color:var(--green-soft);margin:6px 0 0}
+.r-price{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:850;font-size:clamp(34px,5vw,46px);line-height:1;letter-spacing:-.02em;margin:18px 0 6px}
+.r-conf{display:inline-block;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;border:1.5px solid var(--green);border-radius:999px;padding:3px 10px;margin:0}
+.r-conf.low{background:#f6d6c8}.r-conf.medium{background:#fbeeb0}.r-conf.high{background:#cfe3d4}
+.r-why{font-size:15px;color:var(--green-ink);margin:12px 0 0}
+.r-cheap{font-family:var(--serif);font-style:italic;font-size:18px;margin:14px 0 0}
+.r-again-big{width:100%;margin-top:16px}
+.r-again-big[hidden],.r-cheap[hidden],.more[hidden],.cta-app[hidden],.cta-form[hidden]{display:none}
+.more{margin-top:22px;padding:16px 18px;border:2px dashed var(--green);border-radius:12px}
+.more-h{font:700 16px var(--sans);margin:0 0 10px}
+.more-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.more-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.more-list .lock{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--green-soft);filter:blur(.2px)}
+.more-list .lock i{font-style:normal;letter-spacing:1px;filter:blur(3px);user-select:none}
+.more-list .lock svg{width:14px;height:14px}
+.cta{margin-top:22px}
+.cta-app{width:100%}
+.cta-form h4{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:800;font-size:22px;margin:0}
+.cta-form p{font-size:15px;color:var(--green-soft);margin:4px 0 12px}
+.linkish{background:none;border:0;padding:0;font:600 14px var(--sans);color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cta-form .linkish{margin-top:12px}
+.r-actions{display:flex;gap:22px;margin-top:20px}
+.r-delete{color:var(--green-soft)}
+.err-thumb{width:120px;height:120px;border:2px solid var(--green);border-radius:10px;margin-bottom:14px}
+.err-thumb:not([src]){display:none}
+.err-msg{font:600 18px/1.35 var(--sans);margin:0 0 16px;max-width:440px}
+@media (max-width:720px){.snap .btn.big{width:100%}.rcard{box-shadow:4px 4px 0 var(--green)}}
+
 /* responsive */
 @media (max-width:1040px){
-  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "form";grid-template-rows:auto}
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "form" "photo";grid-template-rows:auto}
   .hero-photo{max-width:520px;width:100%;margin:36px auto 0}
   .steps{grid-template-columns:1fr 1fr}
   .idea-grid,.keep-grid{grid-template-columns:1fr;gap:48px}
@@ -278,7 +341,7 @@ footer nav a:hover{opacity:1;text-decoration:underline}
   .navlinks a:not(.btn){display:none}
   .lockup svg{width:44px}.lockup span{font-size:23px}
   .navlinks .btn{white-space:nowrap;padding:10px 14px}
-  .hero .invite{margin:32px 0 56px}
+  .hero .snap{margin:28px 0 8px}
   .hero-photo{margin-top:28px}
   .pin span{font-size:12px}
   .screen{max-width:360px}
@@ -406,7 +469,7 @@ footer nav a:hover{opacity:1;text-decoration:underline}
     <nav class="navlinks" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#finds">Finds</a>
-      <a class="btn small" href="#invite">Request an invite</a>
+      <a class="btn small" href="#snap">Snap a photo</a>
     </nav>
   </div>
 </header>
@@ -415,8 +478,8 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 <section class="hero" style="padding-bottom:0">
   <div class="wrap">
     <div class="hero-copy">
-      <h1>You never know what you're <em>sitting on.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C70 8 160 6 296 14" stroke="#F38A65" stroke-width="7" stroke-linecap="round" fill="none"/></svg></em></h1>
-      <p class="lede">Video a room. <b>good find</b> spots what's in it and reveals what it could be worth. Mom's attic, Dad's garage, Grandma's china cabinet: it's all a treasure hunt now.</p>
+      <h1>What's that lamp <em>worth?<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C70 8 160 6 296 14" stroke="#F38A65" stroke-width="7" stroke-linecap="round" fill="none"/></svg></em> Snap it.</h1>
+      <p class="lede">Point your phone at anything in Mom's house. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. No signup.</p>
     </div>
 
     <figure class="hero-photo">
@@ -429,17 +492,87 @@ footer nav a:hover{opacity:1;text-decoration:underline}
       </div>
     </figure>
 
-    <form class="invite" id="invite" data-source="hero" novalidate>
-      <span class="stamp label">Invite only</span>
-      <h3>Invite only, to keep AI token usage down.</h3>
-      <p>Every scan runs on real AI, so we're letting people in a few at a time. Leave your email and we'll send an invite when your spot opens.</p>
-      <div class="field">
-        <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
-        <button class="btn" type="submit">Request an invite</button>
+    <div class="snap" id="snap" data-state="start" aria-live="polite">
+      <!-- 1. start -->
+      <div class="st st-start">
+        <label class="btn big snap-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Snap a photo
+          <input type="file" id="photo" accept="image/*" class="vh">
+        </label>
+        <p class="helper">Try a lamp, chair, painting, or anything with a maker's mark.</p>
+        <p class="note">We use your photo only to price the item. It's stored privately, and you can delete it from your result.</p>
+        <div class="qr" hidden>
+          <div class="qr-code" aria-hidden="true"></div>
+          <p><b>On a computer?</b> Scan this with your phone to snap things around the house. Or upload a photo here.</p>
+        </div>
       </div>
-      <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
-      <div class="msg" role="status" aria-live="polite"></div>
-    </form>
+
+      <!-- 2. analyzing -->
+      <div class="st st-busy">
+        <div class="busy-photo"><img alt="Your photo" class="thumb"><span class="sweep"></span></div>
+        <p class="busy-msg"><span class="dots">Looking closely</span></p>
+        <div class="qs">
+          <fieldset class="q" data-q="house"><legend>Whose house?</legend>
+            <button type="button" data-v="moms_dads">Mom &amp; Dad's</button><button type="button" data-v="grandparents">Grandparents'</button><button type="button" data-v="mine">Mine</button><button type="button" data-v="other">Other</button>
+          </fieldset>
+          <fieldset class="q" data-q="room"><legend>Which room?</legend>
+            <button type="button" data-v="living">Living room</button><button type="button" data-v="dining">Dining room</button><button type="button" data-v="bedroom">Bedroom</button><button type="button" data-v="other">Other</button>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- 3. result -->
+      <div class="st st-result">
+        <article class="rcard">
+          <span class="stamp label">AI estimate, not an appraisal</span>
+          <div class="rtop">
+            <img alt="Your item" class="thumb">
+            <div>
+              <h3 class="r-name"></h3>
+              <p class="r-meta"></p>
+            </div>
+          </div>
+          <p class="r-price"></p>
+          <p class="r-conf"></p>
+          <p class="r-why"></p>
+          <p class="r-cheap" hidden></p>
+          <button type="button" class="btn r-again-big" hidden>Try another</button>
+        </article>
+
+        <div class="more" hidden>
+          <h4 class="more-h"></h4>
+          <ul class="more-list"></ul>
+        </div>
+
+        <div class="cta">
+          <a class="btn big cta-app" hidden target="_blank" rel="noopener">Scan the whole room</a>
+          <form class="cta-form" novalidate>
+            <h4>Scan the whole room</h4>
+            <p>Get early access to scan the whole room, and we'll price everything at once.</p>
+            <div class="field">
+              <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+              <button class="btn" type="submit" data-kind="early_access">Get early access</button>
+            </div>
+            <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+            <button class="linkish" type="submit" data-kind="result">Email me my result instead</button>
+            <div class="msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="r-actions">
+          <button type="button" class="linkish r-again">Try another</button>
+          <button type="button" class="linkish r-delete">Delete my photo</button>
+        </div>
+      </div>
+
+      <!-- 4. problem -->
+      <div class="st st-error">
+        <img alt="" class="thumb err-thumb">
+        <p class="err-msg"></p>
+        <button type="button" class="btn r-retry">Try another photo</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -578,7 +711,7 @@ footer nav a:hover{opacity:1;text-decoration:underline}
       <svg class="corner br" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38V14a8 8 0 0 1 8-8h24" fill="none" stroke="#183828" stroke-width="3"/><circle cx="14" cy="14" r="5" fill="#F38A65" stroke="#183828" stroke-width="2"/></svg>
       <div class="frame-in">
         <h2>Before you toss it, find out what it's <i>worth.</i></h2>
-        <p class="why">good find is invite only for now. Every scan runs real AI on every object, so we're letting people in a few at a time to keep costs down and estimates sharp. Leave your email and we'll send your invite when a spot opens.</p>
+        <p class="why">Pricing one item is free. Scanning a whole room is invite only for now: every scan runs real AI on every object, so we're letting people in a few at a time. Leave your email and we'll send your invite when a spot opens.</p>
         <form class="invite" data-source="footer" novalidate>
           <div class="field">
             <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
@@ -608,10 +741,248 @@ footer nav a:hover{opacity:1;text-decoration:underline}
   <p class="legal">© 2026 good find. Values shown are public comparables, not appraisals or offers.</p>
 </footer>
 
+<script src="assets/vendor/qrcode.js"></script>
 <script>
   // Surprise price reveals
   document.querySelectorAll(".reveal").forEach((b) => {
     b.addEventListener("click", () => { b.classList.add("on"); b.setAttribute("aria-label", b.querySelector(".val").textContent); });
+  });
+
+
+  // ---------- Price one item ----------
+  // One setting: put the App Store link here when the app is live. Empty = show the early-access email field.
+  const APP_STORE_URL = "";
+  const PRICE_API = "https://zkteuaynpvcdpipuifub.supabase.co/functions/v1/price-item";
+
+  const UTM = (() => {
+    const q = new URLSearchParams(location.search), o = {};
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ref"].forEach((k) => { const v = q.get(k); if (v) o[k] = v.slice(0, 120); });
+    return o;
+  })();
+
+  // Analytics: first-party events table + dataLayer + Meta Pixel (if present). Never photos or emails.
+  function track(name, props = {}, scanId = null) {
+    try {
+      fetch(PRICE_API, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "event", name, scan_id: scanId, props, utm: UTM }) }).catch(() => {});
+      (window.dataLayer = window.dataLayer || []).push({ event: name, ...props });
+      if (typeof window.fbq === "function") {
+        if (name === "email_submitted") window.fbq("track", "Lead", { content_name: props.kind || "early_access" });
+        else window.fbq("trackCustom", name, props);
+      }
+    } catch (_) {}
+  }
+
+  const snap = document.getElementById("snap");
+  const input = document.getElementById("photo");
+  const $ = (sel) => snap.querySelector(sel);
+  const $$ = (sel) => [...snap.querySelectorAll(sel)];
+  let scanId = null, result = null, answers = {}, pendingAnswers = false, photoURL = null, busyTimer = null;
+
+  const setState = (st) => { snap.dataset.state = st; };
+  const money = (n) => "$" + Number(n).toLocaleString("en-US");
+
+  // Desktop: QR code to this same page (UTMs preserved) so people can switch to their phone.
+  const isDesktop = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (isDesktop && window.qrcode) {
+    try {
+      const url = location.origin + location.pathname + location.search;
+      const qr = qrcode(0, "M"); qr.addData(url); qr.make();
+      $(".qr-code").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      $(".qr").hidden = false;
+    } catch (_) {}
+  }
+
+  $(".snap-btn").addEventListener("click", () => track("photo_started"));
+
+  // Decode any photo the browser can read (HEIC via a lazy-loaded converter), resize, re-encode as JPEG.
+  // Re-encoding through a canvas drops EXIF, including GPS location.
+  async function decode(file) {
+    try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (_) {}
+    try {
+      const url = URL.createObjectURL(file);
+      const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+      return img;
+    } catch (_) {}
+    if (/hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name)) {
+      await new Promise((ok, bad) => { const sc = document.createElement("script"); sc.src = "assets/vendor/heic2any.min.js"; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); });
+      const jpg = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.9 });
+      return await createImageBitmap(Array.isArray(jpg) ? jpg[0] : jpg);
+    }
+    throw new Error("decode");
+  }
+  async function prepare(file) {
+    const src = await decode(file);
+    const w0 = src.width || src.naturalWidth, h0 = src.height || src.naturalHeight;
+    const scale = Math.min(1, 1568 / Math.max(w0, h0));
+    const w = Math.round(w0 * scale), h = Math.round(h0 * scale);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    c.getContext("2d").drawImage(src, 0, 0, w, h);
+    let q = 0.85, blob;
+    do { blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q)); q -= 0.15; } while (blob && blob.size > 3.5e6 && q > 0.3);
+    if (!blob) throw new Error("encode");
+    return blob;
+  }
+
+  const MESSAGES = {
+    blurry: "That one's a little blurry. Hold steady, get some light on it, and try again.",
+    no_item: "We couldn't spot an item to price. Try a lamp, chair, painting, or anything with a maker's mark.",
+    people_only: "Looks like people, not things. Point it at an object instead.",
+    rate_limited: "You've priced a lot of finds today! Give it an hour and try again.",
+    busy: "We've hit today's limit on free estimates. Try again tomorrow, or get early access below.",
+    timeout: "That took longer than it should. Try again in a moment.",
+    too_large: "That photo is too big. Try a different one.",
+    decode: "We couldn't open that photo. Try a JPG or a screenshot of it.",
+    default: "Something went wrong on our end. Try again in a moment.",
+  };
+  function showError(code) {
+    clearInterval(busyTimer);
+    $(".err-msg").textContent = MESSAGES[code] || MESSAGES.default;
+    if (photoURL) $(".err-thumb").src = photoURL; else $(".err-thumb").removeAttribute("src");
+    setState("error");
+    track("analysis_failed", { reason: code }, scanId);
+  }
+
+  function resetBusy() {
+    answers = {}; pendingAnswers = false;
+    $$(".q button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    const msgs = ["Looking closely", "Checking for a maker's mark", "Comparing recent sales", "Almost there"];
+    let i = 0; $(".busy-msg .dots").textContent = msgs[0];
+    clearInterval(busyTimer);
+    busyTimer = setInterval(() => { i = Math.min(i + 1, msgs.length - 1); $(".busy-msg .dots").textContent = msgs[i]; }, 4500);
+  }
+
+  input.addEventListener("change", async () => {
+    const file = input.files && input.files[0];
+    input.value = "";
+    if (!file) return;
+    scanId = null; result = null;
+    let blob;
+    try { blob = await prepare(file); } catch (_) { photoURL = null; return showError("decode"); }
+    if (photoURL) URL.revokeObjectURL(photoURL);
+    photoURL = URL.createObjectURL(blob);
+    $$(".thumb").forEach((img) => { img.src = photoURL; });
+    resetBusy(); setState("busy");
+    snap.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const fd = new FormData();
+    fd.append("photo", blob, "photo.jpg");
+    fd.append("utm", JSON.stringify(UTM));
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 70000);
+    let res, data;
+    try {
+      res = await fetch(PRICE_API, { method: "POST", body: fd, signal: ctl.signal });
+      data = await res.json().catch(() => ({}));
+    } catch (e) { clearTimeout(t); return showError(e.name === "AbortError" ? "timeout" : "default"); }
+    clearTimeout(t);
+    if (data && data.id) scanId = data.id;
+    track("photo_uploaded", { kb: Math.round(blob.size / 1024) }, scanId);
+    if (!res.ok || !data.result) return showError(data && data.error);
+    if (pendingAnswers) sendAnswers();
+    if (!data.result.is_item) return showError(data.result.issue);
+    renderResult(data.result);
+  });
+
+  function sendAnswers() {
+    if (!scanId) { pendingAnswers = true; return; }
+    pendingAnswers = false;
+    fetch(PRICE_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "answers", id: scanId, ...answers }) }).catch(() => {});
+  }
+  $$(".q").forEach((fs) => fs.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    fs.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    answers[fs.dataset.q] = b.dataset.v; sendAnswers();
+  }));
+
+  const CHEAP = [
+    "Not every find is a treasure. This one's more sentimental than valuable.",
+    "Keep it for the memories. The next one might be the jackpot.",
+    "Worth more in stories than in dollars. Try something with a maker's mark.",
+  ];
+  function renderResult(r) {
+    clearInterval(busyTimer);
+    result = r;
+    $(".r-name").textContent = r.name;
+    const maker = r.maker && r.maker.toLowerCase() !== "unknown" ? "Likely maker: " + r.maker : "Maker unknown";
+    $(".r-meta").textContent = [maker, r.era && r.era.toLowerCase() !== "unknown" ? r.era : null].filter(Boolean).join(" · ");
+    $(".r-price").textContent = r.price_low === r.price_high ? money(r.price_low) : money(r.price_low) + " – " + money(r.price_high);
+    const conf = $(".r-conf"); conf.className = "r-conf " + r.confidence; conf.textContent = r.confidence + " confidence";
+    $(".r-why").textContent = r.reasoning;
+    const cheap = r.price_high < 50;
+    $(".r-cheap").hidden = !cheap; $(".r-again-big").hidden = !cheap;
+    if (cheap) $(".r-cheap").textContent = CHEAP[Math.floor(Math.random() * CHEAP.length)];
+
+    const others = (r.other_items || []).filter((o) => o.name);
+    $(".more").hidden = others.length === 0;
+    if (others.length) {
+      $(".more-h").textContent = "We spotted " + others.length + " more thing" + (others.length > 1 ? "s" : "");
+      const ul = $(".more-list"); ul.innerHTML = "";
+      others.forEach((o) => {
+        const li = document.createElement("li");
+        const n = document.createElement("span"); n.textContent = o.name;
+        const l = document.createElement("span"); l.className = "lock"; l.title = "Unlock with a room scan";
+        l.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><i aria-hidden="true">$$$</i><span class="vh">Price locked</span>';
+        li.append(n, l); ul.appendChild(li);
+      });
+    }
+
+    if (APP_STORE_URL) { const a = $(".cta-app"); a.href = APP_STORE_URL; a.hidden = false; $(".cta-form").hidden = true; }
+    const msg = $(".cta-form .msg"); msg.className = "msg"; msg.textContent = "";
+    $$(".cta-form button[type=submit]").forEach((b) => { b.disabled = false; });
+    setState("result");
+    track("result_shown", { confidence: r.confidence, price_high: r.price_high, others: others.length, maker_known: r.maker.toLowerCase() !== "unknown" }, scanId);
+  }
+
+  $(".cta-app").addEventListener("click", () => track("cta_clicked", { target: "app_store" }, scanId));
+
+  const ctaForm = $(".cta-form");
+  ctaForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const kind = (e.submitter && e.submitter.dataset.kind) || "early_access";
+    const emailEl = ctaForm.querySelector('input[name="email"]');
+    const msg = ctaForm.querySelector(".msg");
+    const email = emailEl.value.trim();
+    msg.className = "msg"; msg.textContent = "";
+    track("cta_clicked", { target: kind }, scanId);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "That email doesn't look quite right."; emailEl.focus(); return; }
+    const btns = ctaForm.querySelectorAll("button[type=submit]"); btns.forEach((b) => { b.disabled = true; });
+    try {
+      const res = await fetch(PRICE_API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "email", email, kind, id: scanId, company: ctaForm.querySelector('input[name="company"]').value }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "server");
+      track("email_submitted", { kind }, scanId);
+      msg.className = "msg ok";
+      msg.textContent = kind === "result" ? "Sent! Check your inbox. You're on the early-access list too." : (data.already ? "You're already on the list. Good eye." : "You're on the list. We'll email you when room scanning opens.");
+      emailEl.value = "";
+    } catch (err) {
+      msg.className = "msg err"; msg.textContent = err.message === "rate_limited" ? "Too many tries. Give it a few minutes." : "Something went wrong. Try again in a moment.";
+      btns.forEach((b) => { b.disabled = false; });
+    }
+  });
+
+  function tryAnother() {
+    track("try_another", {}, scanId);
+    setState("start");
+    snap.scrollIntoView({ behavior: "smooth", block: "start" });
+    input.click();
+  }
+  $$(".r-again, .r-again-big, .r-retry").forEach((b) => b.addEventListener("click", tryAnother));
+
+  $(".r-delete").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    if (!scanId) return;
+    b.disabled = true; b.textContent = "Deleting…";
+    try {
+      await fetch(PRICE_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete", id: scanId }) });
+      track("result_deleted", {}, scanId);
+      scanId = null; result = null;
+      if (photoURL) { URL.revokeObjectURL(photoURL); photoURL = null; }
+      $$(".thumb").forEach((img) => img.removeAttribute("src"));
+      setState("start");
+      b.textContent = "Delete my photo";
+    } catch (_) { b.textContent = "Couldn't delete. Try again"; }
+    b.disabled = false;
   });
 
   // Invite requests
