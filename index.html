@@ -369,8 +369,15 @@ footer nav a:hover{opacity:1;text-decoration:underline}
   .pin{opacity:1}
 }
 </style>
+<!-- Meta Pixel: PageView on load; Lead fires only after a successful email signup (see track()). No emails or photos are sent. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1494106258804020');
+fbq('track', 'PageView');
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1494106258804020&amp;ev=PageView&amp;noscript=1"></noscript>
 
 <!-- ============ shared drawings ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -792,10 +799,8 @@ footer nav a:hover{opacity:1;text-decoration:underline}
       fetch(PRICE_API, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "event", name, scan_id: scanId, props, utm: UTM }) }).catch(() => {});
       (window.dataLayer = window.dataLayer || []).push({ event: name, ...props });
-      if (typeof window.fbq === "function") {
-        if (name === "email_submitted") window.fbq("track", "Lead", { content_name: props.kind || "early_access" });
-        else window.fbq("trackCustom", name, props);
-      }
+      // Meta: only Lead, and only for a signup the server accepted (email_submitted fires after res.ok).
+      if (name === "email_submitted" && typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: props.where || props.kind || "signup" });
     } catch (_) {}
   }
 
