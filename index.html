@@ -330,10 +330,24 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 .lead-form{max-width:440px}
 .lead-form[hidden]{display:none}
 .hero-lead{margin-top:12px}
+.pick{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn.ghost{background:var(--cream);color:var(--green);box-shadow:3px 3px 0 var(--green)}
+.btn.ghost:hover{background:#fff}
+.pick-btn{position:relative}
+.pick-btn:focus-within{outline:3px solid var(--coral);outline-offset:3px}
+.sample-link{margin:14px 0 0}
+.early{margin:22px 0 0;max-width:440px;border-top:1.5px dashed var(--green);padding-top:18px}
+.early h4{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:800;font-size:20px;margin:0}
+.early p{font-size:15px;color:var(--green-soft);margin:4px 0 12px}
+.r-sample{display:none;margin:20px 0 0}
+.r-sample h4{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:800;font-size:22px;margin:0 0 12px}
+.r-sample .linkish{margin-top:14px}
+.snap[data-sample="1"] .r-sample{display:block}
+.snap[data-sample="1"] .cta,.snap[data-sample="1"] .r-actions{display:none}
 .err-lead{margin-top:26px;padding-top:20px;border-top:1.5px dashed var(--rule)}
 .err-lead h4{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:800;font-size:22px;margin:0}
 .err-lead p{font-size:15px;color:var(--green-soft);margin:4px 0 12px}
-@media (max-width:720px){.snap .btn.big{width:100%}.rcard{box-shadow:4px 4px 0 var(--green)}}
+@media (max-width:720px){.snap .btn.big{width:100%}.pick{gap:10px}.rcard{box-shadow:4px 4px 0 var(--green)}}
 
 /* responsive */
 @media (max-width:1040px){
@@ -496,9 +510,23 @@ fbq('track', 'PageView');
   <div class="wrap">
     <div class="hero-copy">
       <h1>What's that lamp <em>worth?<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C70 8 160 6 296 14" stroke="#F38A65" stroke-width="7" stroke-linecap="round" fill="none"/></svg></em> Snap it.</h1>
-      <p class="lede">Point your phone at anything in Mom's house. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. No signup.</p>
+      <p class="lede">Snap anything in your house, or your parents'. Or film the whole room. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. No signup.</p>
     </div>
-
+    <script>
+    (function () {
+      var COPY = {
+        "donate-box": ["Before it goes in the donate box, see what it's <em>worth.</em>", "Film the shelf or snap one piece. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. No signup."],
+        "point-your-phone": ["Point your phone. See what it's <em>worth.</em>", "Film a room or snap one thing, in your house or your parents'. <b>good find</b> picks out what's worth a closer look and what it could sell for. No signup."],
+        "wrong-thing": ["Find out which things are actually <em>worth</em> something.", "It's rarely the Beanie Babies. Film a room or snap one piece, and <b>good find</b> tells you what it is and what it could sell for. No signup."],
+        "mom-text": ["Before Mom gives it away, see what it's <em>worth.</em>", "Snap that lamp, or film the room. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. No signup."],
+        "overwhelm": ["A whole house of stuff? Start with <em>one room.</em>", "Film a room and <b>good find</b> points out what's worth a closer look, so you know what to keep, sell or donate first. No signup."]
+      };
+      try {
+        var c = COPY[new URLSearchParams(location.search).get("utm_content")];
+        if (c) { var h = document.querySelector(".hero-copy h1"), p = document.querySelector(".hero-copy .lede"); h.innerHTML = c[0]; p.innerHTML = c[1]; }
+      } catch (_) {}
+    })();
+    </script>
     <figure class="hero-photo">
       <div class="ph">
         <img src="assets/finds/room.jpg" alt="A real living room with a rattan mushroom lamp, a framed portrait and a burl wood desk" width="1080" height="1180" fetchpriority="high">
@@ -512,22 +540,32 @@ fbq('track', 'PageView');
     <div class="snap" id="snap" data-state="start" aria-live="polite">
       <!-- 1. start -->
       <div class="st st-start">
-        <label class="btn big snap-btn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          Snap a photo
-          <input type="file" id="photo" accept="image/*" class="vh">
-        </label>
-        <p class="helper">Try a lamp, chair, painting, or anything with a maker's mark.</p>
-        <p class="alt"><button type="button" class="linkish alt-toggle" aria-expanded="false" aria-controls="hero-lead">Not ready to snap? Get early access instead</button></p>
-        <form class="lead-form hero-lead" id="hero-lead" data-where="hero" hidden novalidate>
+        <div class="pick">
+          <label class="btn big snap-btn pick-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Snap or film it
+            <input type="file" id="photo" accept="image/*,video/*" capture="environment" class="vh">
+          </label>
+          <label class="btn big ghost pick-btn">
+            Choose from your photos
+            <input type="file" id="photo-lib" accept="image/*,video/*" class="vh">
+          </label>
+        </div>
+        <p class="helper">Try a lamp, chair, painting, or a short video of a room.</p>
+        <p class="sample-link"><button type="button" class="linkish sample-btn">No photo handy? See a sample result</button></p>
+        <div class="early">
+        <h4>Not near it right now?</h4>
+        <p>Get the iPhone app the day it launches, plus a free whole-room scan.</p>
+        <form class="lead-form hero-lead" id="hero-lead" data-where="hero" novalidate>
             <div class="field">
               <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
-              <button class="btn" type="submit">Get early access</button>
+              <button class="btn" type="submit">Send me the app</button>
             </div>
             <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
             <div class="msg" role="status" aria-live="polite"></div>
         </form>
-        <p class="note">We use your photo only to price the item. It's stored privately, and you can delete it from your result. <a href="/privacy/">Privacy policy</a></p>
+        </div>
+        <p class="note">We use your photo only to price the item. It's stored privately, and you can delete it from your result. Videos stay on your phone: we send only a few still frames. <a href="/privacy/">Privacy policy</a></p>
         <div class="qr" hidden>
           <div class="qr-code" aria-hidden="true"></div>
           <p><b>On a computer?</b> Scan this with your phone to snap things around the house. Or upload a photo here.</p>
@@ -569,6 +607,15 @@ fbq('track', 'PageView');
         <div class="more" hidden>
           <h4 class="more-h"></h4>
           <ul class="more-list"></ul>
+        </div>
+
+        <div class="r-sample">
+          <h4>That's a sample. Now try yours.</h4>
+          <div class="pick">
+            <button type="button" class="btn big" data-pick="camera">Snap or film it</button>
+            <button type="button" class="btn big ghost" data-pick="library">Choose from your photos</button>
+          </div>
+          <p><button type="button" class="linkish r-sample-back">Back</button></p>
         </div>
 
         <div class="cta">
@@ -797,11 +844,13 @@ fbq('track', 'PageView');
     return o;
   })();
 
+  const SID = Math.random().toString(36).slice(2, 10); // random per page load, ties one visit's events together
+
   // Analytics: first-party events table + dataLayer + Meta Pixel (if present). Never photos or emails.
   function track(name, props = {}, scanId = null) {
     try {
       fetch(PRICE_API, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "event", name, scan_id: scanId, props, utm: UTM }) }).catch(() => {});
+        body: JSON.stringify({ action: "event", name, scan_id: scanId, props: { ...props, sid: SID }, utm: UTM }) }).catch(() => {});
       (window.dataLayer = window.dataLayer || []).push({ event: name, ...props });
       // Meta: only Lead, and only for a signup the server accepted (email_submitted fires after res.ok).
       if (name === "email_submitted" && typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: props.where || props.kind || "signup" });
@@ -813,11 +862,26 @@ fbq('track', 'PageView');
 
   const snap = document.getElementById("snap");
   const input = document.getElementById("photo");
+  const libInput = document.getElementById("photo-lib");
   const $ = (sel) => snap.querySelector(sel);
   const $$ = (sel) => [...snap.querySelectorAll(sel)];
-  let scanId = null, result = null, answers = {}, pendingAnswers = false, photoURL = null, busyTimer = null;
+  let sampleMode = false, scanId = null, result = null, answers = {}, pendingAnswers = false, photoURL = null, busyTimer = null;
 
   const setState = (st) => { snap.dataset.state = st; };
+
+  // Engagement: how long people stay and how far they scroll. Numbers only.
+  (() => {
+    const t0 = performance.now(); let maxPct = 0, exited = false; const sent = new Set();
+    const pct = () => { const h = document.documentElement.scrollHeight - innerHeight; return h > 0 ? Math.min(100, Math.round(scrollY / h * 100)) : 100; };
+    addEventListener("scroll", () => {
+      const p = pct(); if (p > maxPct) maxPct = p;
+      [25, 50, 75, 100].forEach((m) => { if (maxPct >= m && !sent.has(m)) { sent.add(m); track("scroll_depth", { pct: m }); } });
+    }, { passive: true });
+    [10, 30, 60, 120].forEach((sec) => setTimeout(() => { if (!exited && document.visibilityState === "visible") track("engaged", { secs: sec }); }, sec * 1000));
+    const exit = () => { if (exited) return; exited = true; track("page_exit", { secs: Math.round((performance.now() - t0) / 1000), max_scroll: maxPct, state: snap.dataset.state }); };
+    addEventListener("pagehide", exit);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") exit(); });
+  })();
   const money = (n) => "$" + Number(n).toLocaleString("en-US");
 
   // Desktop: QR code to this same page (UTMs preserved) so people can switch to their phone.
@@ -831,7 +895,12 @@ fbq('track', 'PageView');
     } catch (_) {}
   }
 
-  $(".snap-btn").addEventListener("click", () => track("photo_started"));
+  // One event per picker open (listening on the label double-counted), plus cancels.
+  [[input, "camera"], [libInput, "library"]].forEach(([el, via]) => {
+    el.addEventListener("click", () => track("photo_started", { via }));
+    el.addEventListener("cancel", () => track("picker_cancelled", { via }));
+    el.addEventListener("change", () => { const f = el.files && el.files[0]; el.value = ""; if (f) handleFile(f, via); });
+  });
 
   // Decode any photo the browser can read (HEIC via a lazy-loaded converter), resize, re-encode as JPEG.
   // Re-encoding through a canvas drops EXIF, including GPS location.
@@ -862,7 +931,39 @@ fbq('track', 'PageView');
     return blob;
   }
 
+  const isVideo = (f) => /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name || "");
+  async function videoFrames(file) {
+    const url = URL.createObjectURL(file);
+    const v = document.createElement("video");
+    v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = url;
+    const wait = (ev, ms) => new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error("video")), ms); v.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true }); v.addEventListener("error", () => { clearTimeout(t); bad(new Error("video")); }, { once: true }); });
+    try {
+      await wait("loadeddata", 20000);
+      try { await v.play(); v.pause(); } catch (_) {} // nudges iOS to decode frames
+      const W = v.videoWidth, H = v.videoHeight; if (!W || !H) throw new Error("video");
+      const d = isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+      const s = Math.min(1, 784 / Math.max(W, H)), cw = Math.round(W * s), ch = Math.round(H * s);
+      const c = document.createElement("canvas"); c.width = cw * 2; c.height = ch * 2;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      let lit = 0;
+      for (let i = 0; i < 4; i++) {
+        if (d) { const sk = wait("seeked", 8000); v.currentTime = Math.min(d - 0.05, d * (0.12 + i * 0.25)); await sk; }
+        const x = (i % 2) * cw, y = Math.floor(i / 2) * ch;
+        g.drawImage(v, x, y, cw, ch);
+        const px = g.getImageData(x + cw / 4, y + ch / 4, Math.max(1, cw / 2), Math.max(1, ch / 2)).data;
+        let sum = 0; for (let k = 0; k < px.length; k += 64) sum += px[k] + px[k + 1] + px[k + 2];
+        if (sum / (px.length / 64) > 30) lit++;
+      }
+      if (!lit) throw new Error("video"); // every frame came out black: the browser couldn't decode it
+      g.fillStyle = "#fff"; g.fillRect(cw - 2, 0, 4, c.height); g.fillRect(0, ch - 2, c.width, 4);
+      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
+      if (!blob) throw new Error("video");
+      return blob;
+    } finally { v.removeAttribute("src"); v.load(); URL.revokeObjectURL(url); }
+  }
+
   const MESSAGES = {
+    video: "We couldn't read that video. Try a shorter clip, or snap a photo instead.",
     blurry: "That one's a little blurry. Hold steady, get some light on it, and try again.",
     no_item: "We couldn't spot an item to price. Try a lamp, chair, painting, or anything with a maker's mark.",
     people_only: "Looks like people, not things. Point it at an object instead.",
@@ -891,13 +992,12 @@ fbq('track', 'PageView');
     busyTimer = setInterval(() => { i = Math.min(i + 1, msgs.length - 1); $(".busy-msg .dots").textContent = msgs[i]; }, 4500);
   }
 
-  input.addEventListener("change", async () => {
-    const file = input.files && input.files[0];
-    input.value = "";
-    if (!file) return;
+  async function handleFile(file, via) {
+    exitSample();
     scanId = null; result = null;
+    const media = isVideo(file) ? "video" : "photo";
     let blob;
-    try { blob = await prepare(file); } catch (_) { photoURL = null; return showError("decode"); }
+    try { blob = media === "video" ? await videoFrames(file) : await prepare(file); } catch (_) { photoURL = null; return showError(media === "video" ? "video" : "decode"); }
     if (photoURL) URL.revokeObjectURL(photoURL);
     photoURL = URL.createObjectURL(blob);
     $$(".thumb").forEach((img) => { img.src = photoURL; });
@@ -907,6 +1007,7 @@ fbq('track', 'PageView');
     const fd = new FormData();
     fd.append("photo", blob, "photo.jpg");
     fd.append("utm", JSON.stringify(UTM));
+    fd.append("media", media);
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 70000);
     let res, data;
     try {
@@ -915,12 +1016,12 @@ fbq('track', 'PageView');
     } catch (e) { clearTimeout(t); return showError(e.name === "AbortError" ? "timeout" : "default"); }
     clearTimeout(t);
     if (data && data.id) scanId = data.id;
-    track("photo_uploaded", { kb: Math.round(blob.size / 1024) }, scanId);
+    track("photo_uploaded", { kb: Math.round(blob.size / 1024), media, via }, scanId);
     if (!res.ok || !data.result) return showError(data && data.error);
     if (pendingAnswers) sendAnswers();
     if (!data.result.is_item) return showError(data.result.issue);
     renderResult(data.result);
-  });
+  }
 
   function sendAnswers() {
     if (!scanId) { pendingAnswers = true; return; }
@@ -969,7 +1070,7 @@ fbq('track', 'PageView');
     const msg = $(".cta-form .msg"); msg.className = "msg"; msg.textContent = "";
     $$(".cta-form button[type=submit]").forEach((b) => { b.disabled = false; });
     setState("result");
-    track("result_shown", { confidence: r.confidence, price_high: r.price_high, others: others.length, maker_known: r.maker.toLowerCase() !== "unknown" }, scanId);
+    if (!sampleMode) track("result_shown", { confidence: r.confidence, price_high: r.price_high, others: others.length, maker_known: r.maker.toLowerCase() !== "unknown" }, scanId);
   }
 
   $(".cta-app").addEventListener("click", () => track("cta_clicked", { target: "app_store" }, scanId));
@@ -1001,12 +1102,7 @@ fbq('track', 'PageView');
   });
 
   // Early access without a result: hero link and failed-estimate screen
-  const altToggle = $(".alt-toggle"), heroLead = $(".hero-lead");
-  altToggle.addEventListener("click", () => {
-    heroLead.hidden = !heroLead.hidden;
-    altToggle.setAttribute("aria-expanded", String(!heroLead.hidden));
-    if (!heroLead.hidden) { heroLead.querySelector("input[name=email]").focus(); track("cta_clicked", { target: "hero_early_access" }); }
-  });
+  $(".hero-lead input[name=email]").addEventListener("focus", () => track("cta_clicked", { target: "hero_email_focus" }), { once: true });
   $$(".lead-form").forEach((f) => f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const where = f.dataset.where;
@@ -1030,6 +1126,26 @@ fbq('track', 'PageView');
       btn.disabled = false;
     }
   }));
+
+  const SAMPLE = {
+    is_item: true, issue: "none", name: "Rattan and brass mushroom table lamp", maker: "unknown", era: "Signed on the base",
+    price_low: 600, price_high: 16000, confidence: "medium",
+    reasoning: "A sample from one founder's family home. Rattan-and-brass mushroom lamps like this have sold for $600 to $16,000 at auction and through dealers. The signature on the base decides which end of that range it lands on.",
+    other_items: [{ name: "Framed oil portrait" }, { name: "Burl wood desk" }],
+  };
+  function exitSample() { sampleMode = false; delete snap.dataset.sample; }
+  $(".sample-btn").addEventListener("click", () => {
+    sampleMode = true; snap.dataset.sample = "1"; scanId = null;
+    $$(".thumb").forEach((img) => { img.src = "assets/finds/room.jpg"; });
+    renderResult(SAMPLE);
+    snap.scrollIntoView({ behavior: "smooth", block: "start" });
+    track("sample_viewed");
+  });
+  $$(".r-sample [data-pick]").forEach((b) => b.addEventListener("click", () => {
+    exitSample(); setState("start");
+    (b.dataset.pick === "library" ? libInput : input).click();
+  }));
+  $(".r-sample-back").addEventListener("click", () => { exitSample(); setState("start"); });
 
   function tryAnother() {
     track("try_another", {}, scanId);
