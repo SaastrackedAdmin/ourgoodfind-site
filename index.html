@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>good find. — You never know what you're sitting on.</title>
-<meta name="description" content="What's that lamp worth? Snap a photo and good find tells you what it is, who likely made it, and what it could sell for. No signup.">
+<meta name="description" content="What's that lamp worth? Snap a photo and good find tells you what it is, who likely made it, and what it could sell for. First scan free, no credit card.">
 <meta property="og:title" content="good find. — You never know what you're sitting on.">
 <meta property="og:description" content="Video a room, discover hidden gems and estimated values. Invite only.">
 <meta property="og:image" content="https://ourgoodfind.com/assets/og.png">
@@ -510,16 +510,16 @@ fbq('track', 'PageView');
   <div class="wrap">
     <div class="hero-copy">
       <h1>What's that lamp <em>worth?<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C70 8 160 6 296 14" stroke="#F38A65" stroke-width="7" stroke-linecap="round" fill="none"/></svg></em> Snap it.</h1>
-      <p class="lede">Snap anything in your house, or your parents'. Or film the whole room. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. No signup.</p>
+      <p class="lede">Snap anything in your house, or your parents'. Or film the whole room. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. First scan free, no credit card.</p>
     </div>
     <script>
     (function () {
       var COPY = {
-        "donate-box": ["Before it goes in the donate box, see what it's <em>worth.</em>", "Film the shelf or snap one piece. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. No signup."],
-        "point-your-phone": ["Point your phone. See what it's <em>worth.</em>", "Film a room or snap one thing, in your house or your parents'. <b>good find</b> picks out what's worth a closer look and what it could sell for. No signup."],
-        "wrong-thing": ["Find out which things are actually <em>worth</em> something.", "It's rarely the Beanie Babies. Film a room or snap one piece, and <b>good find</b> tells you what it is and what it could sell for. No signup."],
-        "mom-text": ["Before Mom gives it away, see what it's <em>worth.</em>", "Snap that lamp, or film the room. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. No signup."],
-        "overwhelm": ["A whole house of stuff? Start with <em>one room.</em>", "Film a room and <b>good find</b> points out what's worth a closer look, so you know what to keep, sell or donate first. No signup."]
+        "donate-box": ["Before it goes in the donate box, see what it's <em>worth.</em>", "Film the shelf or snap one piece. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. First scan free, no credit card."],
+        "point-your-phone": ["Point your phone. See what it's <em>worth.</em>", "Film a room or snap one thing, in your house or your parents'. <b>good find</b> picks out what's worth a closer look and what it could sell for. First scan free, no credit card."],
+        "wrong-thing": ["Find out which things are actually <em>worth</em> something.", "It's rarely the Beanie Babies. Film a room or snap one piece, and <b>good find</b> tells you what it is and what it could sell for. First scan free, no credit card."],
+        "mom-text": ["Before Mom gives it away, see what it's <em>worth.</em>", "Snap that lamp, or film the room. <b>good find</b> tells you what it is, who likely made it, and what it could sell for. First scan free, no credit card."],
+        "overwhelm": ["A whole house of stuff? Start with <em>one room.</em>", "Film a room and <b>good find</b> points out what's worth a closer look, so you know what to keep, sell or donate first. First scan free, no credit card."]
       };
       try {
         var c = COPY[new URLSearchParams(location.search).get("utm_content")];
@@ -551,7 +551,7 @@ fbq('track', 'PageView');
             <input type="file" id="photo-lib" accept="image/*,video/*" class="vh">
           </label>
         </div>
-        <p class="helper">Try a lamp, chair, painting, or a short video of a room.</p>
+        <p class="helper">Try a lamp, chair, painting, or a video of a room (10 seconds or less).</p>
         <p class="sample-link"><button type="button" class="linkish sample-btn">No photo handy? See a sample result</button></p>
         <div class="early">
         <h4>Not near it right now?</h4>
@@ -932,38 +932,72 @@ fbq('track', 'PageView');
   }
 
   const isVideo = (f) => /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name || "");
+  const MAX_VIDEO_SECS = 10;
+  // iPhone Safari only hands over video frames reliably when the <video> is in the page and a frame has
+  // actually been presented, so: attach it (invisible), play muted briefly, and wait for a real frame after each seek.
   async function videoFrames(file) {
     const url = URL.createObjectURL(file);
     const v = document.createElement("video");
-    v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = url;
-    const wait = (ev, ms) => new Promise((ok, bad) => { const t = setTimeout(() => bad(new Error("video")), ms); v.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true }); v.addEventListener("error", () => { clearTimeout(t); bad(new Error("video")); }, { once: true }); });
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = "auto";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1";
+    document.body.appendChild(v);
+    let stage = "load", dur = 0;
+    const fail = (st) => Object.assign(new Error("video"), { stage: st });
+    const wait = (ev, ms) => new Promise((ok, bad) => {
+      const t = setTimeout(() => bad(fail(stage)), ms);
+      v.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true });
+      v.addEventListener("error", () => { clearTimeout(t); bad(fail(stage + "_error")); }, { once: true });
+    });
+    // resolves when a frame is on screen (requestVideoFrameCallback where supported, else a short pause)
+    const presented = (ms) => new Promise((ok) => {
+      const t = setTimeout(ok, ms);
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => { clearTimeout(t); ok(); });
+    });
     try {
-      await wait("loadeddata", 20000);
-      try { await v.play(); v.pause(); } catch (_) {} // nudges iOS to decode frames
-      const W = v.videoWidth, H = v.videoHeight; if (!W || !H) throw new Error("video");
-      const d = isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+      v.src = url;
+      await wait("loadedmetadata", 15000);
+      dur = isFinite(v.duration) ? v.duration : 0;
+      if (dur > MAX_VIDEO_SECS + 0.5) throw Object.assign(new Error("video_long"), { stage: "length" });
+      stage = "play";
+      try { await v.play(); } catch (_) {}
+      await presented(1500);
+      v.pause();
+      const W = v.videoWidth, H = v.videoHeight;
+      if (!W || !H) throw fail("size");
       const s = Math.min(1, 784 / Math.max(W, H)), cw = Math.round(W * s), ch = Math.round(H * s);
       const c = document.createElement("canvas"); c.width = cw * 2; c.height = ch * 2;
       const g = c.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
       let lit = 0;
       for (let i = 0; i < 4; i++) {
-        if (d) { const sk = wait("seeked", 8000); v.currentTime = Math.min(d - 0.05, d * (0.12 + i * 0.25)); await sk; }
+        stage = "seek";
+        if (dur) {
+          const sk = wait("seeked", 8000);
+          v.currentTime = Math.min(dur - 0.05, dur * (0.12 + i * 0.25));
+          await sk;
+          await presented(400);
+        }
         const x = (i % 2) * cw, y = Math.floor(i / 2) * ch;
         g.drawImage(v, x, y, cw, ch);
         const px = g.getImageData(x + cw / 4, y + ch / 4, Math.max(1, cw / 2), Math.max(1, ch / 2)).data;
         let sum = 0; for (let k = 0; k < px.length; k += 64) sum += px[k] + px[k + 1] + px[k + 2];
         if (sum / (px.length / 64) > 30) lit++;
       }
-      if (!lit) throw new Error("video"); // every frame came out black: the browser couldn't decode it
+      if (!lit) throw fail("black"); // every frame came out black: the browser wouldn't give us the pixels
       g.fillStyle = "#fff"; g.fillRect(cw - 2, 0, 4, c.height); g.fillRect(0, ch - 2, c.width, 4);
       const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
-      if (!blob) throw new Error("video");
+      if (!blob) throw fail("encode");
       return blob;
-    } finally { v.removeAttribute("src"); v.load(); URL.revokeObjectURL(url); }
+    } catch (e) {
+      e.stage = e.stage || stage; e.dur = Math.round(dur * 10) / 10; throw e;
+    } finally {
+      v.pause(); v.removeAttribute("src"); v.load(); v.remove(); URL.revokeObjectURL(url);
+    }
   }
 
   const MESSAGES = {
-    video: "We couldn't read that video. Try a shorter clip, or snap a photo instead.",
+    video: "We couldn't read that video. Try a 5 to 10 second clip, or snap a photo instead.",
+    video_long: "Keep videos to 10 seconds or less. A slow pan across one corner of the room works best.",
     blurry: "That one's a little blurry. Hold steady, get some light on it, and try again.",
     no_item: "We couldn't spot an item to price. Try a lamp, chair, painting, or anything with a maker's mark.",
     people_only: "Looks like people, not things. Point it at an object instead.",
@@ -974,13 +1008,13 @@ fbq('track', 'PageView');
     decode: "We couldn't open that photo. Try a JPG or a screenshot of it.",
     default: "Something went wrong on our end. Try again in a moment.",
   };
-  function showError(code) {
+  function showError(code, detail = {}) {
     clearInterval(busyTimer);
     $(".err-msg").textContent = MESSAGES[code] || MESSAGES.default;
     if (photoURL) $(".err-thumb").src = photoURL; else $(".err-thumb").removeAttribute("src");
     { const m = $(".err-lead .msg"); m.className = "msg"; m.textContent = ""; $(".err-lead button[type=submit]").disabled = false; }
     setState("error");
-    track("analysis_failed", { reason: code }, scanId);
+    track("analysis_failed", { reason: code, ...detail }, scanId);
   }
 
   function resetBusy() {
@@ -997,7 +1031,12 @@ fbq('track', 'PageView');
     scanId = null; result = null;
     const media = isVideo(file) ? "video" : "photo";
     let blob;
-    try { blob = media === "video" ? await videoFrames(file) : await prepare(file); } catch (_) { photoURL = null; return showError(media === "video" ? "video" : "decode"); }
+    try { blob = media === "video" ? await videoFrames(file) : await prepare(file); }
+    catch (e) {
+      photoURL = null;
+      if (media !== "video") return showError("decode");
+      return showError(e && e.message === "video_long" ? "video_long" : "video", { stage: (e && e.stage) || "unknown", dur: (e && e.dur) || 0, mime: (file.type || "none").slice(0, 40), mb: Math.round(file.size / 1e5) / 10 });
+    }
     if (photoURL) URL.revokeObjectURL(photoURL);
     photoURL = URL.createObjectURL(blob);
     $$(".thumb").forEach((img) => { img.src = photoURL; });
