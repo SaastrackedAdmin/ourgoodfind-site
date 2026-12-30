@@ -92,9 +92,16 @@ h1 em svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em}
 .hero-photo{grid-area:photo;position:relative;margin:0 0 64px;align-self:start}
 .hero-photo .ph{position:relative;aspect-ratio:1080/1180;border:2px solid var(--green);border-radius:260px 260px 12px 12px;overflow:hidden;box-shadow:10px 10px 0 var(--yellow);background:var(--paper)}
 .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-photo .hero-screen{max-width:460px;margin:0 0 0 auto;box-shadow:10px 10px 0 var(--yellow)}
-.hero-screen .sheet h6{font-size:22px}
-.hero-screen .sheet-price b{font-size:26px}
+.hero-photo .hero-carousel{max-width:580px;margin:0 0 0 auto}
+.hero-carousel{position:relative;border:2px solid var(--green);border-radius:14px;overflow:hidden;box-shadow:10px 10px 0 var(--green);background:#f2b212}
+.hc-track{display:grid}
+.hc-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.hc-slide.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+.hc-slide img{display:block;width:100%;height:auto}
+.hc-dots{position:absolute;top:10px;right:10px;display:flex;gap:6px;background:rgba(24,56,40,.6);padding:6px 8px;border-radius:999px}
+.hc-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,245,228,.55);cursor:pointer}
+.hc-dots button[aria-current="true"]{background:#f2b212}
+@media (prefers-reduced-motion:reduce){.hc-slide,.hc-slide.on{transition:none}}
 .room-screen .pin span{font-size:11px;padding:4px 7px 5px}
 .room-screen .pin span small{font-size:10px}
 .room-screen .pin span .pp{font-size:13px}
@@ -376,8 +383,8 @@ footer nav a:hover{opacity:1;text-decoration:underline}
 /* responsive */
 @media (max-width:1040px){
   .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "form";grid-template-rows:auto}
-  .hero-photo{max-width:340px;width:100%;margin:24px auto 0}
-  .hero-photo .hero-screen{margin:0 auto}
+  .hero-photo{max-width:580px;width:100%;margin:24px auto 0}
+  .hero-photo .hero-carousel{margin:0 auto}
   .steps{grid-template-columns:1fr 1fr}
   .idea-grid,.keep-grid{grid-template-columns:1fr;gap:48px}
   .cards,.tiles{grid-template-columns:repeat(2,1fr)}
@@ -388,8 +395,8 @@ footer nav a:hover{opacity:1;text-decoration:underline}
   .lockup svg{width:44px}.lockup span{font-size:23px}
   .navlinks .btn{white-space:nowrap;padding:10px 14px}
   .hero .snap{margin:28px 0 8px}
-  .hero-photo{margin-top:20px;max-width:290px}
-  .hero-screen .sheet h6{font-size:18px}.hero-screen .sheet-price b{font-size:21px}
+  .hero-photo{margin-top:20px}
+  .hero-carousel{box-shadow:6px 6px 0 var(--green)}
   .pin span{font-size:12px}
   .screen{max-width:360px}
   .screen.rowsy{aspect-ratio:auto}.screen.rowsy .total{position:static;margin:4px 12px 12px}
@@ -554,13 +561,61 @@ fbq('track', 'PageView');
     })();
     </script>
     <figure class="hero-photo">
-        <div class="screen hero-screen" role="img" aria-label="good find on a phone: an oil portrait in a gilt frame, likely sells for $800 to $1,600">
-        <div class="bar"><b>good find<span class="dot">.</span></b><span>Hallway</span></div>
-        <div class="cam"><img src="assets/finds/portrait-braid.jpg" alt="" width="900" height="900" fetchpriority="high"><div class="box"></div>
-          <div class="sheet"><h6>Oil portrait, gilt frame</h6><p>19th-century style, plaque reads “R.A. Grier.” 2 comparable sales.</p><div class="sheet-price"><span>Likely sells for</span><b>$800 – 1,600</b></div><span class="pill s">Worth a closer look</span></div>
+      <div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Things people found at home, and what they sell for">
+        <div class="hc-track">
+        <div class="hc-slide on" role="group" aria-roledescription="slide" aria-label="1 of 6">
+          <picture><source media="(max-width:720px)" srcset="assets/hero/watch-m900.jpg" width="900" height="992"><img src="assets/hero/watch-d800.jpg" srcset="assets/hero/watch-d800.jpg 800w, assets/hero/watch-d1400.jpg 1400w" sizes="(max-width:1040px) 92vw, 580px" width="1400" height="876" alt="The watch in Dad’s drawer: Rolex Submariner 5513, from the 1970s. The tell: it says “Submariner” right on the dial. $11,995. Median resale price. Illustrative photo." fetchpriority="high"></picture>
         </div>
+        <div class="hc-slide" role="group" aria-roledescription="slide" aria-label="2 of 6" aria-hidden="true">
+          <picture><source media="(max-width:720px)" srcset="assets/hero/bowls-m900.jpg" width="900" height="992"><img src="assets/hero/bowls-d800.jpg" srcset="assets/hero/bowls-d800.jpg 800w, assets/hero/bowls-d1400.jpg 1400w" sizes="(max-width:1040px) 92vw, 580px" width="1400" height="876" alt="Mom’s mixing bowls: Pyrex “Butterprint,” set of four. Made 1957–68. The tell: Pyrex stamped on the bottom. $179–275. Recent eBay sales. Illustrative photo." loading="lazy"></picture>
+        </div>
+        <div class="hc-slide" role="group" aria-roledescription="slide" aria-label="3 of 6" aria-hidden="true">
+          <picture><source media="(max-width:720px)" srcset="assets/hero/portrait-m900.jpg" width="900" height="992"><img src="assets/hero/portrait-d800.jpg" srcset="assets/hero/portrait-d800.jpg 800w, assets/hero/portrait-d1400.jpg 1400w" sizes="(max-width:1040px) 92vw, 580px" width="1400" height="876" alt="The lady in the hallway: Oil portrait, gilt frame, 19th-century style. The tell: a tiny plaque that reads “R.A. Grier.” $800–1,600. Likely sells for. 2 comparable sales." loading="lazy"></picture>
+        </div>
+        <div class="hc-slide" role="group" aria-roledescription="slide" aria-label="4 of 6" aria-hidden="true">
+          <picture><source media="(max-width:720px)" srcset="assets/hero/tree-m900.jpg" width="900" height="992"><img src="assets/hero/tree-d800.jpg" srcset="assets/hero/tree-d800.jpg 800w, assets/hero/tree-d1400.jpg 1400w" sizes="(max-width:1040px) 92vw, 580px" width="1400" height="876" alt="Grandma’s ceramic Christmas tree: Atlantic Mold, 1970s. Glazed in local ceramics shops. The tell: a mold name pressed into the base. $80–150. Recent online prices. Illustrative photo." loading="lazy"></picture>
+        </div>
+        <div class="hc-slide" role="group" aria-roledescription="slide" aria-label="5 of 6" aria-hidden="true">
+          <picture><source media="(max-width:720px)" srcset="assets/hero/camera-m900.jpg" width="900" height="992"><img src="assets/hero/camera-d800.jpg" srcset="assets/hero/camera-d800.jpg 800w, assets/hero/camera-d1400.jpg 1400w" sizes="(max-width:1040px) 92vw, 580px" width="1400" height="876" alt="Grandpa’s film camera: Canon AE-1 with a 50mm lens. Sold from 1976 to 1984. The tell: “AE-1” on the front. People still shoot with them. $115–190. Typical eBay sale. Illustrative photo." loading="lazy"></picture>
+        </div>
+        <div class="hc-slide" role="group" aria-roledescription="slide" aria-label="6 of 6" aria-hidden="true">
+          <picture><source media="(max-width:720px)" srcset="assets/hero/stereo-m900.jpg" width="900" height="992"><img src="assets/hero/stereo-d800.jpg" srcset="assets/hero/stereo-d800.jpg 800w, assets/hero/stereo-d1400.jpg 1400w" sizes="(max-width:1040px) 92vw, 580px" width="1400" height="876" alt="Dad’s old stereo: Marantz 2230 receiver. Made in the early 1970s. The tell: the dial glows blue. Collectors still chase them. $450–900. Recent online prices. Illustrative photo." loading="lazy"></picture>
+        </div>
+        </div>
+        <div class="hc-dots"></div>
       </div>
     </figure>
+
+    <script>
+    (function () {
+      var root = document.querySelector('.hero-carousel'); if (!root) return;
+      var slides = root.querySelectorAll('.hc-slide'), dotsWrap = root.querySelector('.hc-dots');
+      var i = 0, timer = null, paused = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var dots = [];
+      slides.forEach(function (_, n) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show example ' + (n + 1));
+        b.addEventListener('click', function () { go(n); restart(); }); dotsWrap.appendChild(b); dots.push(b);
+      });
+      function go(n) {
+        i = (n + slides.length) % slides.length;
+        slides.forEach(function (s, k) { s.classList.toggle('on', k === i); if (k === i) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+        dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+        var next = slides[(i + 1) % slides.length].querySelector('img'); if (next && next.loading === 'lazy') next.loading = 'eager';
+      }
+      function restart() { clearInterval(timer); if (!still) timer = setInterval(function () { if (!paused && !document.hidden) go(i + 1); }, 4500); }
+      root.addEventListener('mouseenter', function () { paused = true; });
+      root.addEventListener('mouseleave', function () { paused = false; });
+      root.addEventListener('focusin', function () { paused = true; });
+      root.addEventListener('focusout', function () { paused = false; });
+      var x0 = null;
+      root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      root.addEventListener('touchend', function (e) {
+        if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+      }, { passive: true });
+      go(0); restart();
+    })();
+    </script>
 
     <div class="snap" id="snap" data-state="start" aria-live="polite">
       <!-- 1. start -->
