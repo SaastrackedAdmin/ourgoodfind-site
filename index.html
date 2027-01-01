@@ -445,6 +445,17 @@ fbq('init', '1494106258804020');
 fbq('track', 'PageView');
 }
 </script>
+<style id="m-carousel-up">
+@media (max-width:720px){
+  .hero{padding-top:20px}
+  .hero .wrap{grid-template-areas:"h1" "photo" "lede" "form"}
+  .hero-copy{display:contents}
+  .hero-copy h1{grid-area:h1;font-size:40px}
+  .hero-copy .lede{grid-area:lede;font-size:17px;margin-top:18px}
+  .hero-photo{grid-area:photo;margin-top:16px}
+  .hero .snap{margin-top:18px}
+}
+</style>
 </head>
 <body>
 
